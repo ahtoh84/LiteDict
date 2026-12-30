@@ -44,14 +44,42 @@ struct GeneralTab: View {
 
                 windowOpacitySlider
 
-                LaunchAtLogin.Toggle {
+                Toggle(isOn: launchAtLoginBinding) {
                     Text("setting.general.startup_and_update.launch_at_startup")
-                }
-                .onChange(of: LaunchAtLogin.isEnabled) { _, newValue in
-                    logSettings(["launch_at_startup": newValue])
                 }
             } header: {
                 Text("setting.general.app_setting.header")
+            }
+
+            Section {
+                Toggle(
+                    isOn: $hideMenuBarIcon.didSet(execute: { state in
+                        if state {
+                            if !shortcutsHaveSetuped {
+                                Defaults[.hideMenuBarIcon] = false
+                                showRefuseAlert = true
+                            } else {
+                                showHideMenuBarIconAlert = true
+                            }
+                        }
+                    })
+                ) {
+                    Text("setting.general.menu_bar.hide_icon")
+                }
+
+                Picker("setting.general.menu_bar.change_icon", selection: $selectedMenuBarIcon) {
+                    ForEach(MenuBarIconType.allCases) { option in
+                        Label {
+                            EmptyView()
+                        } icon: {
+                            Image(option.rawValue)
+                                .renderingMode(.template)
+                        }
+                        .labelStyle(.iconOnly)
+                    }
+                }
+            } header: {
+                Text("setting.general.menu_bar")
             }
 
             Section {
@@ -73,29 +101,87 @@ struct GeneralTab: View {
                     }
                 }
             }
-
-            Section {
-                SheetChevronRow("setting.general.menu_bar") {
-                    MenuBarSettingsSheet()
-                }
-            } header: {
-                Text("setting.general.other.header")
-            }
         }
         .formStyle(.grouped)
+        .task {
+            let status = await Task.detached(priority: .userInitiated) {
+                LaunchAtLogin.isEnabled
+            }.value
+            Self.cachedLaunchAtLogin = status
+            launchAtLoginEnabled = status
+        }
+        .onReceive(
+            NSWorkspace.shared.notificationCenter.publisher(
+                for: NSWorkspace.accessibilityDisplayOptionsDidChangeNotification
+            )
+        ) { _ in
+            reduceTransparency = NSWorkspace.shared.accessibilityDisplayShouldReduceTransparency
+        }
+        .alert(I18nHelper.localizedString("setting.general.menu_bar.hide_icon"), isPresented: $showRefuseAlert) {
+            Button(I18nHelper.localizedString("common.ok")) {
+                showRefuseAlert = false
+            }
+        } message: {
+            Text(verbatim: I18nHelper.localizedString("setting.general.menu_bar.hide_icon.refused"))
+        }
+        .alert(
+            I18nHelper.localizedString("setting.general.menu_bar.hide_icon"),
+            isPresented: $showHideMenuBarIconAlert
+        ) {
+            HStack {
+                Button(I18nHelper.localizedString("common.ok")) {
+                    showHideMenuBarIconAlert = false
+                }
+                Button(I18nHelper.localizedString("common.cancel")) {
+                    Defaults[.hideMenuBarIcon] = false
+                }
+            }
+        } message: {
+            Text(verbatim: I18nHelper.localizedString("setting.general.menu_bar.hide_icon.message"))
+        }
     }
 
     // MARK: Private
 
+    @MainActor private static var cachedLaunchAtLogin = false
+
     @AppStorage(AppLanguage.preferenceKey) private var appLanguage = AppLanguage.current
+
+    @State private var launchAtLoginEnabled = GeneralTab.cachedLaunchAtLogin
+    @State private var reduceTransparency = NSWorkspace.shared.accessibilityDisplayShouldReduceTransparency
+    @State private var showRefuseAlert = false
+    @State private var showHideMenuBarIconAlert = false
 
     @Default(.appearanceType) private var appearanceType
     @Default(.fontSizeOptionIndex) private var fontSizeOptionIndex
     @Default(.windowGlassOpacity) private var windowGlassOpacity
     @Default(.enableQueryRecords) private var enableQueryRecords
+    @Default(.hideMenuBarIcon) private var hideMenuBarIcon
+    @Default(.selectedMenuBarIcon) private var selectedMenuBarIcon
+
+    private var shortcutsHaveSetuped: Bool {
+        Defaults[.inputShortcut] != nil || Defaults[.selectionShortcut] != nil
+    }
+
+    private var launchAtLoginBinding: Binding<Bool> {
+        Binding(
+            get: { launchAtLoginEnabled },
+            set: { newValue in
+                launchAtLoginEnabled = newValue
+                Self.cachedLaunchAtLogin = newValue
+                Task.detached(priority: .userInitiated) {
+                    LaunchAtLogin.isEnabled = newValue
+                    let actual = LaunchAtLogin.isEnabled
+                    await MainActor.run {
+                        Self.cachedLaunchAtLogin = actual
+                        launchAtLoginEnabled = actual
+                    }
+                }
+            }
+        )
+    }
 
     private var windowOpacitySlider: some View {
-        let reduceTransparency = NSWorkspace.shared.accessibilityDisplayShouldReduceTransparency
         let percent = Int((windowGlassOpacity * 100).rounded())
 
         return VStack(alignment: .leading, spacing: 6) {
@@ -149,10 +235,6 @@ struct GeneralTab: View {
                 .font(.footnote)
                 .foregroundStyle(.secondary)
         }
-    }
-
-    private func logSettings(_ parameters: [String: Any]) {
-        AnalyticsService.logEvent(withName: "settings", parameters: parameters)
     }
 }
 
