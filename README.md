@@ -53,8 +53,6 @@
      -project Easydict.xcodeproj \
      -scheme Easydict \
      -configuration Release \
-     PRODUCT_NAME=LiteDict \
-     PRODUCT_BUNDLE_IDENTIFIER=com.yourname.LiteDict \
      DEVELOPMENT_TEAM=<YOUR_TEAM_ID> \
      CODE_SIGN_STYLE=Automatic \
      CODE_SIGN_IDENTITY="Apple Development" \
