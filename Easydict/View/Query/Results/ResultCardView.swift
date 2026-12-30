@@ -15,7 +15,7 @@ final class ResultCardView: NSView {
     override init(frame frameRect: NSRect) {
         super.init(frame: frameRect)
         wantsLayer = true
-        layer?.cornerRadius = 12
+        layer?.cornerRadius = 10
         layer?.masksToBounds = true
         layer?.borderWidth = 0.5
         autoresizesSubviews = false
@@ -37,7 +37,7 @@ final class ResultCardView: NSView {
 
     // MARK: Internal
 
-    static let headerHeight: CGFloat = 28
+    static let headerHeight: CGFloat = 34
 
     override var isFlipped: Bool { true }
 

@@ -17,7 +17,7 @@ final class LanguageBarView: NSView {
     override init(frame frameRect: NSRect) {
         super.init(frame: frameRect)
         wantsLayer = true
-        layer?.cornerRadius = 12
+        layer?.cornerRadius = 10
         layer?.borderWidth = 0.5
         target.isTarget = true
         addSubview(source)

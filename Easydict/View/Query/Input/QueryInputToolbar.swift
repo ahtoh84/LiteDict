@@ -42,10 +42,10 @@ final class QueryInputToolbar: NSView {
 
     override func layout() {
         super.layout()
-        audio.frame = NSRect(x: 6, y: 4, width: 24, height: 24)
-        copyButton.frame = audio.frame.offsetBy(dx: 25, dy: 0)
-        markdown.frame = copyButton.frame.offsetBy(dx: 25, dy: 0)
-        clear.frame = NSRect(x: bounds.width - 28, y: 4, width: 24, height: 24)
+        audio.frame = NSRect(x: 8, y: 4, width: 24, height: 24)
+        copyButton.frame = audio.frame.offsetBy(dx: 26, dy: 0)
+        markdown.frame = copyButton.frame.offsetBy(dx: 26, dy: 0)
+        clear.frame = NSRect(x: bounds.width - 30, y: 4, width: 24, height: 24)
         let x = (markdown.isHidden ? copyButton : markdown).frame.maxX + 6.5
         let width = min(language.intrinsicContentSize.width, max(0, clear.frame.minX - x))
         let frame = NSRect(x: x, y: 6.5, width: width, height: 20)

@@ -108,7 +108,6 @@ final class QueryWindowLayout {
     // MARK: Private
 
     private let table: QueryTable
-    private let titleHeight: CGFloat = 28
     private let metrics = QueryWindowMetrics.shared
     private var lastWidth: CGFloat = 0
     private var applying = false
@@ -117,11 +116,18 @@ final class QueryWindowLayout {
     private var pendingGrowth = ResultGrowth.none
     private var stage = QueryWindowStreamingStage.initial
 
+    private func chromeHeight(for window: NSWindow) -> CGFloat {
+        let sample = NSRect(x: 0, y: 0, width: 200, height: 200)
+        let delta = window.frameRect(forContentRect: sample).height - sample.height
+        return delta > 0 ? delta : 28
+    }
+
     private func targetFrame(_ window: QueryWindow, contentHeight: CGFloat, growth: ResultGrowth) -> CGRect {
         guard let screen = window.screen ?? QueryWindowGeometry.screen(for: window.frame) else { return window.frame }
         let visible = screen.visibleFrame
         let maximum = metrics.maximum(on: screen).height
         let insets = table.contentInsets
+        let titleHeight = chromeHeight(for: window)
         var height = min(max(contentHeight, metrics.minimum.height) + insets.top + insets.bottom + titleHeight, maximum)
         var top = QueryWindowGeometry.topLeft(window.frame)
         if let anchor = window.resultGrowthAnchor,

@@ -13,8 +13,6 @@ final class QueryEditor: QueryMenuTextView {
     // MARK: Lifecycle
 
     override convenience init(frame frameRect: NSRect) {
-        // Overriding draw(_:) for the placeholder can select TextKit 1, which
-        // carries a previous query's fallback font into the next replacement.
         self.init(usingTextLayoutManager: true)
         frame = frameRect
     }
@@ -22,7 +20,7 @@ final class QueryEditor: QueryMenuTextView {
     override init(frame frameRect: NSRect, textContainer: NSTextContainer?) {
         super.init(frame: frameRect, textContainer: textContainer)
         alignment = .natural
-        textContainerInset = .zero
+        self.textContainerInset = .zero
         font = .systemFont(ofSize: 14)
         isAutomaticLinkDetectionEnabled = true
         let checks: NSTextCheckingResult.CheckingType = [
@@ -30,6 +28,7 @@ final class QueryEditor: QueryMenuTextView {
             .correction, .phoneNumber, .transitInformation,
         ]
         enabledTextCheckingTypes = checks.rawValue
+        configurePlaceholderLabel()
         updateParagraphStyle()
         updateColors()
     }
@@ -39,11 +38,19 @@ final class QueryEditor: QueryMenuTextView {
 
     // MARK: Internal
 
+    override var string: String {
+        didSet { updatePlaceholderVisibility() }
+    }
+
+    override var textContainerInset: NSSize {
+        didSet { needsLayout = true }
+    }
+
     var pasteTextBlock: ((String) -> ())?
     var updateTextBlock: ((String) -> ())?
 
     var placeholder: String = "" {
-        didSet { needsDisplay = true }
+        didSet { updatePlaceholderContent() }
     }
 
     var customParagraphSpacing: CGFloat = 0 {
@@ -74,20 +81,28 @@ final class QueryEditor: QueryMenuTextView {
         updateColors()
     }
 
-    override func draw(_ dirtyRect: NSRect) {
-        super.draw(dirtyRect)
-        guard string.isEmpty, !placeholder.isEmpty, !hasMarkedText() else { return }
-        let inset = textContainerOrigin.x + (textContainer?.lineFragmentPadding ?? 0)
-        let rect = NSRect(
-            x: inset,
-            y: textContainerOrigin.y,
-            width: max(0, bounds.width - 2 * inset),
-            height: bounds.height
-        )
-        (placeholder as NSString).draw(in: rect, withAttributes: [
-            .foregroundColor: NSColor.placeholderTextColor, .font: font ?? .systemFont(ofSize: 14),
-            .paragraphStyle: defaultParagraphStyle ?? .default,
-        ])
+    override func layout() {
+        super.layout()
+        let linePadding = textContainer?.lineFragmentPadding ?? 5
+        let x = textContainerOrigin.x + linePadding - 2
+        let y = textContainerOrigin.y
+        let width = max(0, bounds.width - x - textContainerOrigin.x - linePadding + 2)
+        placeholderLabel.frame = NSRect(x: x, y: y, width: width, height: max(0, bounds.height - y))
+    }
+
+    override func didChangeText() {
+        super.didChangeText()
+        updatePlaceholderVisibility()
+    }
+
+    override func setMarkedText(_ string: Any, selectedRange: NSRange, replacementRange: NSRange) {
+        super.setMarkedText(string, selectedRange: selectedRange, replacementRange: replacementRange)
+        updatePlaceholderVisibility()
+    }
+
+    override func unmarkText() {
+        super.unmarkText()
+        updatePlaceholderVisibility()
     }
 
     /// Explicitly clearing or replacing the editor ends any active input method composition.
@@ -97,6 +112,7 @@ final class QueryEditor: QueryMenuTextView {
             inputContext?.discardMarkedText()
         }
         string = text
+        updatePlaceholderVisibility()
     }
 
     func updateFont(_ newFont: NSFont) {
@@ -112,9 +128,48 @@ final class QueryEditor: QueryMenuTextView {
 
     // MARK: Private
 
+    private final class PlaceholderLabel: NSTextField {
+        override func hitTest(_ point: NSPoint) -> NSView? { nil }
+    }
+
+    private let placeholderLabel = PlaceholderLabel(frame: .zero)
+
+    private func configurePlaceholderLabel() {
+        placeholderLabel.isEditable = false
+        placeholderLabel.isSelectable = false
+        placeholderLabel.isBordered = false
+        placeholderLabel.isBezeled = false
+        placeholderLabel.drawsBackground = false
+        placeholderLabel.refusesFirstResponder = true
+        placeholderLabel.maximumNumberOfLines = 0
+        placeholderLabel.lineBreakMode = .byWordWrapping
+        placeholderLabel.usesSingleLineMode = false
+        placeholderLabel.alignment = .natural
+        addSubview(placeholderLabel)
+        updatePlaceholderContent()
+    }
+
+    private func updatePlaceholderContent() {
+        placeholderLabel.attributedStringValue = NSAttributedString(
+            string: placeholder,
+            attributes: [
+                .foregroundColor: NSColor.placeholderTextColor,
+                .font: font ?? .systemFont(ofSize: 14),
+                .paragraphStyle: defaultParagraphStyle ?? .default,
+            ]
+        )
+        updatePlaceholderVisibility()
+        needsLayout = true
+    }
+
+    private func updatePlaceholderVisibility() {
+        placeholderLabel.isHidden = !string.isEmpty || placeholder.isEmpty || hasMarkedText()
+    }
+
     private func updateColors() {
         backgroundColor = .clear
         textColor = queryColors.text
+        updatePlaceholderContent()
     }
 
     private func updateParagraphStyle() {
@@ -127,6 +182,6 @@ final class QueryEditor: QueryMenuTextView {
         if let storage = textStorage, storage.length > 0 {
             storage.addAttribute(.paragraphStyle, value: style, range: NSRange(location: 0, length: storage.length))
         }
-        needsDisplay = true
+        updatePlaceholderContent()
     }
 }

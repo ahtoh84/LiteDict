@@ -59,7 +59,12 @@ final class QueryTitleBar: NSView {
 
     override func layout() {
         super.layout()
-        let y = bounds.height - 28
+        let titlebarHeight: CGFloat = if let window {
+            max(28, window.frame.height - window.contentRect(forFrameRect: window.frame).height)
+        } else {
+            32
+        }
+        let y = bounds.height - titlebarHeight + (titlebarHeight - 24) / 2
         pinButton.frame = NSRect(x: 10, y: y, width: 24, height: 24)
         for (index, button) in shortcuts.enumerated() {
             button.frame = NSRect(x: bounds.width - 34 - CGFloat(index * 28), y: y, width: 24, height: 24)

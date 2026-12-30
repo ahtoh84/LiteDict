@@ -37,22 +37,22 @@ struct QueryColors {
         } else {
             let ratio = Self.normalizedOpacity(opacity)
             self.result = isDark
-                ? NSColor.white.withAlphaComponent(0.04 + 0.16 * ratio)
-                : NSColor.white.withAlphaComponent(0.28 + 0.64 * ratio)
+                ? NSColor.white.withAlphaComponent(0.04 + 0.12 * ratio)
+                : NSColor.white.withAlphaComponent(0.28 + 0.62 * ratio)
             self.window = .clear
             self.input = isDark
-                ? NSColor.white.withAlphaComponent(0.06 + 0.18 * ratio)
-                : NSColor.white.withAlphaComponent(0.34 + 0.62 * ratio)
+                ? NSColor.white.withAlphaComponent(0.05 + 0.14 * ratio)
+                : NSColor.white.withAlphaComponent(0.34 + 0.60 * ratio)
             self.header = .clear
             self.languageBar = isDark
-                ? NSColor.white.withAlphaComponent(0.04 + 0.12 * ratio)
-                : NSColor.white.withAlphaComponent(0.22 + 0.60 * ratio)
+                ? NSColor.white.withAlphaComponent(0.03 + 0.09 * ratio)
+                : NSColor.white.withAlphaComponent(0.22 + 0.56 * ratio)
             self.cardBorder = isDark
-                ? NSColor.white.withAlphaComponent(0.12 + 0.06 * ratio)
-                : NSColor.black.withAlphaComponent(0.06 + 0.04 * ratio)
+                ? NSColor.white.withAlphaComponent(0.08 + 0.05 * ratio)
+                : NSColor.black.withAlphaComponent(0.05 + 0.04 * ratio)
             self.separator = isDark
                 ? NSColor.white.withAlphaComponent(0.08 + 0.04 * ratio)
-                : NSColor.black.withAlphaComponent(0.06 + 0.03 * ratio)
+                : NSColor.black.withAlphaComponent(0.05 + 0.03 * ratio)
         }
         self.tint = isDark ? .white : .black
     }

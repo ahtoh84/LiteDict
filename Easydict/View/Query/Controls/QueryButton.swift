@@ -49,31 +49,24 @@ class QueryButton: NSButton {
         // MARK: Internal
 
         func color(dark: Bool, pressed: Bool, hovered: Bool) -> NSColor {
-            let hex: String
             switch self {
             case .link, .standard:
                 guard pressed || hovered else { return .clear }
-                if !dark {
-                    hex = pressed ? "#DADADA" : "#E6E6E6"
-                } else if self == .link {
-                    hex = pressed ? "#525252" : "#3F3F3F"
-                } else {
-                    hex = pressed ? "#484848" : "#3D3F3F"
+                if dark {
+                    return NSColor.white.withAlphaComponent(pressed ? 0.16 : 0.10)
                 }
+                return NSColor.black.withAlphaComponent(pressed ? 0.10 : 0.06)
             case .language:
                 if dark {
-                    hex = pressed ? "#585A5C" : hovered ? "#47494A" : "#3D3E3F"
-                } else {
-                    hex = pressed ? "#CCCCCC" : hovered ? "#DCDCDC" : "#E8E8E8"
+                    return NSColor.white.withAlphaComponent(pressed ? 0.18 : hovered ? 0.13 : 0.09)
                 }
+                return NSColor.black.withAlphaComponent(pressed ? 0.12 : hovered ? 0.08 : 0.05)
             case .model:
                 if dark {
-                    hex = pressed ? "#585A5C" : hovered ? "#3D3D3D" : "#202020"
-                } else {
-                    hex = pressed ? "#B4B4B4" : hovered ? "#D2D2D2" : "#E2E2E2"
+                    return NSColor.white.withAlphaComponent(pressed ? 0.18 : hovered ? 0.13 : 0.08)
                 }
+                return NSColor.black.withAlphaComponent(pressed ? 0.12 : hovered ? 0.08 : 0.05)
             }
-            return .color(withHexString: hex)
         }
     }
 

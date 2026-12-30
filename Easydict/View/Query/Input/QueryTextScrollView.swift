@@ -19,9 +19,10 @@ final class QueryTextScrollView: NSScrollView {
         hasVerticalScroller = true
         hasHorizontalScroller = false
         autohidesScrollers = true
+        scrollerStyle = .overlay
         editor.autoresizingMask = [.height, .width]
         editor.allowsUndo = true
-        editor.textContainerInset = NSSize(width: 6, height: 8)
+        editor.textContainerInset = NSSize(width: 8, height: 10)
         editor.frame = contentView.bounds
         documentView = editor
         updateFont()

@@ -27,7 +27,11 @@ final class ResultHeaderView: NSView {
         name.lineBreakMode = .byTruncatingTail
         name.cell?.truncatesLastVisibleLine = true
         name.alignment = .center
-        name.font = .systemFont(ofSize: 13)
+        name.font = .systemFont(ofSize: 13, weight: .medium)
+        arrowIconLayer.bounds = CGRect(x: 0, y: 0, width: 22, height: 22)
+        arrowIconLayer.anchorPoint = CGPoint(x: 0.5, y: 0.5)
+        arrowIconLayer.contentsGravity = .center
+        arrow.layer?.addSublayer(arrowIconLayer)
         model.clickBlock = { [weak self] _ in self?.showModels() }
         arrow.clickBlock = { [weak self] _ in self?.row?.toggle() }
         stop.clickBlock = { [weak self] _ in self?.row?.stop() }
@@ -58,16 +62,16 @@ final class ResultHeaderView: NSView {
         let minimum = QueryWindowMetrics.shared.minimum.width
         let ratio = bounds.width / max(1, minimum - 20)
         let center = bounds.midY
-        icon.frame = NSRect(x: 8, y: center - 8, width: 16, height: 16)
+        icon.frame = NSRect(x: 10, y: center - 8, width: 16, height: 16)
         let size = name.intrinsicContentSize
         let titleWidth = min(size.width, 127 * ratio)
-        let nameSpacing: CGFloat = 4
+        let nameSpacing: CGFloat = 6
         name.frame = NSRect(
             x: icon.frame.maxX + nameSpacing, y: center - size.height / 2, width: titleWidth, height: size.height
         )
-        let arrowFrame = NSRect(x: bounds.width - 27, y: center - 11, width: 22, height: 22)
+        let arrowFrame = NSRect(x: bounds.width - 30, y: center - 11, width: 22, height: 22)
         let modelX = name.frame.maxX + (model.isHidden ? 0 : nameSpacing)
-        let controlsX = arrowFrame.minX - (stop.isHidden && retry.isHidden ? 0 : 22)
+        let controlsX = arrowFrame.minX - (stop.isHidden && retry.isHidden ? 0 : 24)
         let dotsWidth = loading.intrinsicContentSize.width
         let statusWidth: CGFloat = if !loading.isHidden { dotsWidth + 3 } else { error.isHidden ? 0 : 21 }
         let available = max(0, controlsX - statusWidth - modelX - 4)
@@ -76,18 +80,19 @@ final class ResultHeaderView: NSView {
         model.frame = NSRect(x: modelX, y: center - modelSize.height / 2, width: width, height: modelSize.height)
         error.frame = NSRect(x: model.frame.maxX + 5, y: center - 8, width: 16, height: 16)
         loading.frame = NSRect(x: model.frame.maxX + 3, y: 0, width: dotsWidth, height: bounds.height)
+        arrow.frame = arrowFrame
         CATransaction.begin()
         CATransaction.setDisableActions(true)
-        let savedTransform = arrow.layer?.transform ?? CATransform3DIdentity
-        arrow.layer?.transform = CATransform3DIdentity
-        arrow.layer?.anchorPoint = CGPoint(x: 0.5, y: 0.5)
-        arrow.frame = arrowFrame
-        arrow.layer?.position = CGPoint(x: arrowFrame.midX, y: arrowFrame.midY)
-        arrow.layer?.transform = savedTransform
+        arrowIconLayer.position = CGPoint(x: arrowFrame.width / 2, y: arrowFrame.height / 2)
         CATransaction.commit()
-        retry.frame = arrowFrame.offsetBy(dx: -22, dy: 0)
+        retry.frame = arrowFrame.offsetBy(dx: -24, dy: 0)
         stop.frame = retry.frame
         separator.frame = NSRect(x: 10, y: 0, width: max(0, bounds.width - 20), height: 0.5)
+    }
+
+    override func viewDidMoveToWindow() {
+        super.viewDidMoveToWindow()
+        updateArrowImage()
     }
 
     override func viewDidChangeEffectiveAppearance() {
@@ -143,6 +148,7 @@ final class ResultHeaderView: NSView {
     private let error = NSImageView()
     private let loading = LoadingDotsView(frame: .zero)
     private let arrow = QueryButton(frame: .zero)
+    private let arrowIconLayer = CALayer()
     private var arrowDarkMode: Bool?
     private var arrowState: (rowID: ObjectIdentifier, expanded: Bool)?
     private let stop = QueryButton(frame: .zero)
@@ -153,18 +159,32 @@ final class ResultHeaderView: NSView {
     private func updateColors() {
         layer?.backgroundColor = queryColors.header.cgColor
         separator.layer?.backgroundColor = queryColors.separator.cgColor
-        name.textColor = queryColors.text.withAlphaComponent(0.85)
+        name.textColor = queryColors.text.withAlphaComponent(0.9)
         retry.image = NSImage.querySymbol(.arrowClockwiseCircle)?
             .imageWithTintColor(queryColors.tint)
+        arrowDarkMode = nil
         updateArrowImage()
     }
 
     private func updateArrowImage() {
         let dark = queryColors.isDark
-        guard arrowDarkMode != dark else { return }
+        let scale = window?.backingScaleFactor ?? NSScreen.main?.backingScaleFactor ?? 2
+        guard arrowDarkMode != dark || arrowIconLayer.contents == nil || arrowIconLayer.contentsScale != scale else {
+            return
+        }
         arrowDarkMode = dark
-        arrow.image = NSImage(named: "arrow-left")?.queryImage(size: NSSize(width: 22, height: 22))
-            .imageWithTintColor(queryColors.tint)
+        let tint = queryColors.tint.withAlphaComponent(0.65)
+        let config = NSImage.SymbolConfiguration(pointSize: 11, weight: .semibold)
+        let image = NSImage(systemSymbol: .chevronLeft, accessibilityDescription: nil)
+            .withSymbolConfiguration(config)
+            .map { $0.imageWithTintColor(tint) }
+            ?? NSImage(named: "arrow-left")?.queryImage(size: NSSize(width: 22, height: 22))
+            .imageWithTintColor(tint)
+        CATransaction.begin()
+        CATransaction.setDisableActions(true)
+        arrowIconLayer.contentsScale = scale
+        arrowIconLayer.contents = image?.layerContents(forContentsScale: scale)
+        CATransaction.commit()
     }
 
     private func updateArrow(expanded: Bool, rowID: ObjectIdentifier) {
@@ -177,15 +197,16 @@ final class ResultHeaderView: NSView {
         if previous?.rowID == rowID, previous?.expanded == expanded { return }
         arrowState = (rowID, expanded)
 
-        let targetAngle: CGFloat = expanded ? .pi / 2 : 0
-        guard let layer = arrow.layer else { return }
-        let currentAngle = (layer.presentation()?.value(forKeyPath: "transform.rotation.z") as? CGFloat)
-            ?? (previous?.expanded == true ? .pi / 2 : 0)
+        let isFlipped = arrow.layer?.isGeometryFlipped ?? true
+        let expandedAngle: CGFloat = isFlipped ? -.pi / 2 : .pi / 2
+        let targetAngle: CGFloat = expanded ? expandedAngle : 0
+        let currentAngle = (arrowIconLayer.presentation()?.value(forKeyPath: "transform.rotation.z") as? CGFloat)
+            ?? (previous?.expanded == true ? expandedAngle : 0)
 
         CATransaction.begin()
         CATransaction.setDisableActions(true)
-        layer.removeAnimation(forKey: "arrowRotation")
-        layer.transform = CATransform3DMakeRotation(targetAngle, 0, 0, 1)
+        arrowIconLayer.removeAnimation(forKey: "arrowRotation")
+        arrowIconLayer.transform = CATransform3DMakeRotation(targetAngle, 0, 0, 1)
         CATransaction.commit()
 
         guard shouldAnimate else { return }
@@ -194,7 +215,7 @@ final class ResultHeaderView: NSView {
         animation.toValue = targetAngle
         animation.duration = 0.2
         animation.timingFunction = CAMediaTimingFunction(name: .easeInEaseOut)
-        layer.add(animation, forKey: "arrowRotation")
+        arrowIconLayer.add(animation, forKey: "arrowRotation")
     }
 
     private func modelsChanged(_ notification: Notification) {

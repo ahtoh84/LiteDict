@@ -23,9 +23,11 @@ final class QueryTable: NSScrollView, NSTableViewDataSource, NSTableViewDelegate
         drawsBackground = false
         contentView.drawsBackground = false
         hasVerticalScroller = true
+        autohidesScrollers = true
+        scrollerStyle = .overlay
         verticalScroller?.controlSize = .small
         automaticallyAdjustsContentInsets = false
-        contentInsets = NSEdgeInsets(top: 0, left: 0, bottom: 8, right: 0)
+        contentInsets = NSEdgeInsets(top: 0, left: 0, bottom: 10, right: 0)
         table.frame = bounds
         table.wantsLayer = true
         table.layer?.drawsAsynchronously = true
@@ -197,7 +199,7 @@ final class QueryTable: NSScrollView, NSTableViewDataSource, NSTableViewDelegate
         case .input:
             let minimum = QueryWindowMetrics.shared.inputViewMinHeight(windowType) + QueryInputView.toolbarHeight
             return inputHeight.isFinite ? max(inputHeight, minimum) : minimum
-        case .language: return 35
+        case .language: return 34
         case let .result(row):
             return row.isExpanded ? max(row.height, ResultCardView.headerHeight) : ResultCardView.headerHeight
         }
