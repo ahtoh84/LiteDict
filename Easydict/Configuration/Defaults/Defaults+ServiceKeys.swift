@@ -26,15 +26,6 @@ extension Defaults.Keys {
     )
     static let deepLTranslateEndPointKey = Key<String>("EZDeepLTranslateEndPointKey", default: "")
 
-    // Bing
-    static let bingCookieKey = Key<String>("EZBingCookieKey", default: "")
-
-    // niu
-    static let niuTransAPIKey = Key<String>("EZNiuTransAPIKey", default: "")
-
-    // Caiyun
-    static let caiyunToken = Key<String>("EZCaiyunToken", default: "")
-
     // Ali
     static let aliAccessKeyId = Key<String>("EZAliAccessKeyId", default: "")
     static let aliAccessKeySecret = Key<String>("EZAliAccessKeySecret", default: "")

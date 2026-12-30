@@ -43,10 +43,8 @@ struct StreamOptions: View {
             )
         }
 
-        if !(service is AIToolService) {
-            PromptSettings(service: service)
-            TranslationOptions(service: service)
-        }
+        PromptSettings(service: service)
+        TranslationOptions(service: service)
         StaticPickerCell(
             titleKey: "service.configuration.openai.usage_status.title",
             key: service.serviceUsageStatusKey,

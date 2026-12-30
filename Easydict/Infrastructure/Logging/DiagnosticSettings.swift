@@ -177,14 +177,6 @@ struct DiagnosticSettings: Encodable {
         let defaultTTSServiceType = Defaults[.defaultTTSServiceType].rawValue
     }
 
-    struct Integrations: Encodable {
-        let enableHTTPServer = Defaults[.enableHTTPServer]
-        let enableVocabularyNotebook = Defaults[.enableVocabularyNotebook]
-        let httpPort = UInt16(Defaults[.httpPort])
-        let vocabularyDirectoryConfigured = !Defaults[.vocabularyNotebookDirectory].isEmpty
-        let mdictCount = Defaults[.mdictDictionaries].count
-    }
-
     struct Providers: Encodable {
         let deepLTranslation = Defaults[.deepLTranslation].rawValue
         let aliServiceApiTypeKey = Defaults[.aliServiceApiTypeKey].rawValue
@@ -193,9 +185,6 @@ struct DiagnosticSettings: Encodable {
         let doubaoModel = Defaults[.doubaoModel]
         let credentialsConfigured = [
             "deepL": !Defaults[.deepLAuth].isEmpty,
-            "bing": !Defaults[.bingCookieKey].isEmpty,
-            "niuTrans": !Defaults[.niuTransAPIKey].isEmpty,
-            "caiyun": !Defaults[.caiyunToken].isEmpty,
             "ali": !Defaults[.aliAccessKeyId].isEmpty && !Defaults[.aliAccessKeySecret].isEmpty,
             "baidu": !Defaults[.baiduAppId].isEmpty && !Defaults[.baiduSecretKey].isEmpty,
             "volcano": !Defaults[.volcanoAccessKeyID].isEmpty && !Defaults[.volcanoSecretAccessKey].isEmpty,
@@ -220,38 +209,9 @@ struct DiagnosticSettings: Encodable {
     let selection = Selection()
     let ocr: OCR
     let audio = Audio()
-    let integrations = Integrations()
     let providers = Providers()
 
     // MARK: Private
-
-    private struct EncryptedUsage: Encodable {
-        // MARK: Lifecycle
-
-        init?(_ snapshot: QueryUsageStore.Snapshot) {
-            // P-256 public key for the matching version in .agents/scripts/decrypt-usage.swift.
-            let publicKey = "BBluZ2gtDk65toF1Jff803ZvoDzoc2Bfv77uSSNj/YQ5WIG/DAW9edovLxrm528nxLYv06DCdZOQANP1JVArai0="
-            let attributes: [CFString: Any] = [
-                kSecAttrKeyType: kSecAttrKeyTypeECSECPrimeRandom,
-                kSecAttrKeyClass: kSecAttrKeyClassPublic,
-            ]
-            guard let bytes = Data(base64Encoded: publicKey),
-                  let key = SecKeyCreateWithData(bytes as CFData, attributes as CFDictionary, nil),
-                  let data = try? JSONEncoder().encode(snapshot),
-                  let ciphertext = SecKeyCreateEncryptedData(
-                      key, .eciesEncryptionStandardVariableIVX963SHA256AESGCM, data as CFData, nil
-                  ) else { return nil }
-            self.encrypted = ciphertext as Data
-        }
-
-        // MARK: Internal
-
-        let version = 1
-        let encrypted: Data
-    }
-
-    // Keep plaintext out of the encoded settings even when encryption fails.
-    private let usage = EncryptedUsage(QueryUsageStore.shared.snapshot())
 
     /// Keep unassigned actions as JSON null, including actions added in future releases.
     private static func bindings(_ actions: [ShortcutAction]) -> [String: String?] {

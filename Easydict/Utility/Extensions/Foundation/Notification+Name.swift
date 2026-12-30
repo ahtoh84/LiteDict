@@ -21,8 +21,6 @@ extension Notification.Name {
     static let didChangeWindowConfiguration = Notification.Name("didChangeWindowConfiguration")
 
     static let maxWindowHeightSettingsChanged = Notification.Name("maxWindowHeightSettingsChanged")
-
-    static let vocabularyNotebookWriteFailed = Notification.Name("vocabularyNotebookWriteFailed")
 }
 
 // MARK: - UserInfoKey
@@ -31,8 +29,6 @@ enum UserInfoKey {
     static let windowType = "windowType"
     static let serviceType = "serviceType"
     static let autoQuery = "autoQuery"
-
-    static let vocabularyNotebookDirectory = "vocabularyNotebookDirectory"
 }
 
 extension NotificationCenter {

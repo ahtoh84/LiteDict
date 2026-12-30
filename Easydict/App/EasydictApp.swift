@@ -99,7 +99,6 @@ struct EasydictApp: App {
     // MARK: Private
 
     private static let configurationObserver = ConfigurationObserver()
-    @MainActor private static let httpCLIObservation = CLIService.observeHTTPServices()
 
     /// Register once per process, independently of view visibility or App reconstruction.
     /// AppKit posts these notifications on the main thread; keep termination delivery synchronous.
@@ -139,14 +138,8 @@ struct EasydictApp: App {
     @MainActor
     private static func performPostLaunchTasks() {
         StreamSubscriptions.shared.reload()
-        _ = httpCLIObservation // Initial emission also configures window services and CLI catalogs.
+        CLIService.updateRuntimes()
         _ = configurationObserver
-        CLIServer.shared.start()
-        Task.detached(priority: .utility) {
-            CrashReportArchiver.shared.archiveSystemCrashReports()
-            try? await Task.sleep(for: .seconds(20))
-            CrashReportArchiver.shared.archiveSystemCrashReports()
-        }
     }
 
     /// Persist queued writes synchronously; an asynchronous task may not run before exit.
@@ -157,8 +150,6 @@ struct EasydictApp: App {
         CodexAppServer.shared.shutdownSync()
         GitHubCopilotACPClient.shared.shutdownSync()
         AntigravityCLI.shutdownSync()
-        CLIServer.shared.stop()
-        VocabularyNotebookService.shared.flush()
     }
 }
 

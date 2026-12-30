@@ -72,12 +72,12 @@ enum SettingsTab: String, CaseIterable, Identifiable {
     }
 
     @MainActor @ViewBuilder
-    func content(showHTTP: Binding<Bool>) -> some View {
+    var content: some View {
         switch self {
         case .general:
             GeneralTab()
         case .service:
-            ServiceTab(showHTTP: showHTTP)
+            ServiceTab()
         case .translation:
             TranslationTab()
         case .selection:
@@ -112,7 +112,7 @@ struct SettingsView: View {
     var body: some View {
         TabView(selection: selection) {
             ForEach(SettingsTab.allCases) { tab in
-                tab.content(showHTTP: $showHTTP)
+                tab.content
                     .tabItem { tab.tabItemLabel }
                     .tag(tab)
             }
@@ -158,7 +158,6 @@ struct SettingsView: View {
     private static let screenEdgeInset: CGFloat = 20
     private static let maxHeightScreenRatio: CGFloat = 0.88
 
-    @State private var showHTTP = false
     @State private var window: NSWindow?
 
     @Default(.settingsSelectedTab) private var settingsSelectedTab

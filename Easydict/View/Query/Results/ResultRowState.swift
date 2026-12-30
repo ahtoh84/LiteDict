@@ -41,8 +41,7 @@ final class ResultRowState {
 
     var markdown: Bool { markdownOverride ?? Defaults[.enableMarkdownRendering] }
     var usesDictionary: Bool {
-        let type = service.serviceType()
-        return type == .appleDictionary || type == .mDict
+        service.serviceType() == .appleDictionary
     }
 
     var showingDictionary: Bool {

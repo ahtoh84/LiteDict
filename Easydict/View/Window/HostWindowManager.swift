@@ -96,13 +96,6 @@ final class HostWindowManager {
 // MARK: - Window Creation Methods
 
 extension HostWindowManager {
-    /// Show the acknowledgements window.
-    func showAcknowledgementsWindow() {
-        showWindow(windowId: .acknowledgementsWindowId) {
-            AcknowledgementsView()
-        }
-    }
-
     /// Show the About window.
     func showAboutWindow() {
         showWindow(windowId: .aboutWindowId, width: 600, height: 220, resizable: false) {
@@ -112,9 +105,6 @@ extension HostWindowManager {
 }
 
 extension String {
-    // Acknowledgements window id.
-    static let acknowledgementsWindowId = "setting.about.acknowledgements"
-
     // About window id.
     static let aboutWindowId = "setting.tab.about"
 }

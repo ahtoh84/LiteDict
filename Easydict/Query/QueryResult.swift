@@ -27,7 +27,7 @@ public class QueryResult {
 
     var queryModel: QueryModel = .init()
 
-    var serviceTypeWithUniqueIdentifier: String = ServiceType.youdao.rawValue
+    var serviceTypeWithUniqueIdentifier: String = ServiceType.apple.rawValue
 
     var isLoading: Bool = false
     var isStreamFinished: Bool = true
@@ -40,8 +40,6 @@ public class QueryResult {
     var to: TranslationLanguage = .auto
 
     var dictionaryEntry: DictionaryEntry?
-    /// Presentation-only data stays outside the shared HTTP and notebook schema.
-    var youdaoSections: YoudaoSections?
 
     var error: QueryError?
 
@@ -126,10 +124,9 @@ public class QueryResult {
         queryModel = QueryModel()
         translatedResults = nil
         dictionaryEntry = nil
-        youdaoSections = nil
         error = nil
         validationMessage = nil
-        serviceTypeWithUniqueIdentifier = ServiceType.youdao.rawValue
+        serviceTypeWithUniqueIdentifier = ServiceType.apple.rawValue
         isLoading = false
         queryText = ""
         from = .auto

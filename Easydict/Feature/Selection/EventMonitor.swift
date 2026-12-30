@@ -145,20 +145,10 @@ final class EventMonitor {
         selectionEventScope = nil
         eventMonitorEngine.stop()
         forceDismissPopButton()
-        if let escapeKeyMonitor {
-            NSEvent.removeMonitor(escapeKeyMonitor)
-            self.escapeKeyMonitor = nil
-        }
     }
 
     /// Monitor local and global events.
     func startMonitor() {
-        escapeKeyMonitor = NSEvent.addLocalMonitorForEvents(matching: .keyDown) { event in
-            if event.keyCode == kVK_Escape {
-                logInfo("escape")
-            }
-            return event
-        }
         addBothMonitor(AppConfiguration.shared.autoSelectText)
     }
 
@@ -189,7 +179,6 @@ final class EventMonitor {
     private let systemUtility: SystemUtility
 
     private var currentModifierFlags: NSEvent.ModifierFlags = []
-    private var escapeKeyMonitor: Any?
     private var isAutoSelectTextMonitoringEnabled = false
     private let autoSelection = AutoSelection()
     private var selectionEventScope: EventScope?

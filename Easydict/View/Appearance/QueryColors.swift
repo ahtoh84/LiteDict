@@ -92,12 +92,28 @@ struct QueryColors {
 
     static func palette(for appearance: NSAppearance) -> QueryColors {
         let isDark = appearance.bestMatch(from: [.darkAqua, .aqua]) == .darkAqua
-        let reduce = NSWorkspace.shared.accessibilityDisplayShouldReduceTransparency
-        let opacity = Defaults[.windowGlassOpacity]
-        if #available(macOS 26.0, *), !reduce {
-            return QueryColors(isDark: isDark, reduceTransparency: false, opacity: opacity)
+        let reduce = if #available(macOS 26.0, *) {
+            NSWorkspace.shared.accessibilityDisplayShouldReduceTransparency
+        } else {
+            true
         }
-        return QueryColors(isDark: isDark, reduceTransparency: true, opacity: opacity)
+        let opacity = Defaults[.windowGlassOpacity]
+        let key = CacheKey(
+            isDark: isDark,
+            reduceTransparency: reduce,
+            opacityPercent: Int((opacity * 100).rounded())
+        )
+        return cacheLock.withLock {
+            if let cached = paletteCache[key] {
+                return cached
+            }
+            let created = QueryColors(isDark: isDark, reduceTransparency: reduce, opacity: opacity)
+            if paletteCache.count > 32 {
+                paletteCache.removeAll(keepingCapacity: true)
+            }
+            paletteCache[key] = created
+            return created
+        }
     }
 
     @available(macOS 26.0, *)
@@ -123,6 +139,17 @@ struct QueryColors {
             }
         }
     }
+
+    // MARK: Private
+
+    private struct CacheKey: Hashable {
+        let isDark: Bool
+        let reduceTransparency: Bool
+        let opacityPercent: Int
+    }
+
+    private static let cacheLock = NSLock()
+    private static var paletteCache: [CacheKey: QueryColors] = [:]
 }
 
 extension NSView {

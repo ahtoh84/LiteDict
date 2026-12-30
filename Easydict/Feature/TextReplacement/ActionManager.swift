@@ -50,6 +50,43 @@ class ActionManager {
 
     private let systemUtility = SystemUtility.shared
 
+    // swiftlint:disable line_length
+    private static func polishingChatMessages(_ chatQuery: ChatQueryParam) -> [ChatMessage] {
+        let (text, sourceLanguage, _, _, _) = chatQuery.unpack()
+        let systemPrompt = """
+        You are a text polishing expert skilled in refining and enhancing written content. Your task is to improve the clarity, coherence, grammar, and overall quality of the text while maintaining the original meaning and intent. Focus on correcting grammatical errors, improving sentence structure, and enhancing readability. Ensure the polished text is natural and fluent. Only return the polished text, without including redundant quotes or additional notes.
+        """
+        let prompt = "Polish the following \(sourceLanguage.queryLanguageName) text to improve its clarity, coherence, grammar, and overall quality while maintaining the original meaning and intent: \"\"\"\(text)\"\"\""
+        return [
+            .init(role: .system, content: systemPrompt),
+            .init(
+                role: .user,
+                content: "Polish the following English text to improve its clarity and coherence: \"\"\"The book was wrote by an unknown author but it was very popular among readers.\"\"\""
+            ),
+            .init(
+                role: .assistant,
+                content: "The book was written by an unknown author, but it was very popular among readers."
+            ),
+            .init(
+                role: .user,
+                content: "Polish the following English text to improve its grammar and readability: \"\"\"She don’t like the weather today, it makes her feel bad.\"\"\""
+            ),
+            .init(
+                role: .assistant,
+                content: "She doesn't like the weather today; it makes her feel bad."
+            ),
+            .init(
+                role: .user,
+                content: "Polish the following English text to enhance its overall quality: \"\"\"The project was successful although we faced many problems in the beginning.\"\"\""
+            ),
+            .init(
+                role: .assistant,
+                content: "The project was successful despite facing many problems in the beginning."
+            ),
+            .init(role: .user, content: prompt),
+        ]
+    }
+
     // MARK: - Core Action Methods
 
     /// Common method to execute text replacement actions
@@ -68,27 +105,23 @@ class ActionManager {
             return
         }
 
-        // Prepare translation request
-        guard let request = await prepareTranslationRequest(queryText: queryText, type: type) else {
+        // Prepare replacement parameters
+        guard let params = await prepareReplacement(queryText: queryText, type: type) else {
             return
         }
 
         // Execute the streaming service
-        await performStreamingService(request: request, type: type, elementInfo: elementInfo)
+        await performStreamingService(params: params, type: type, elementInfo: elementInfo)
     }
 
     // MARK: - Helper Methods
 
-    /// Prepare translation request from text field information
-    /// - Parameters:
-    ///   - elementInfo: Information about the current focused element
-    ///   - type: The type of processing (translate or polish)
-    /// - Returns: A configured TranslationRequest or nil if preparation fails
-    private func prepareTranslationRequest(
+    /// Prepare replacement parameters from text field information
+    private func prepareReplacement(
         queryText: String,
         type: ProcessingType
     ) async
-        -> TranslationRequest? {
+        -> (text: String, from: TranslationLanguage, to: TranslationLanguage, serviceType: String)? {
         // Detect language and target
         let queryModel = try? await LanguageDetector().detectText(queryText)
         guard let detectedLanguage = queryModel?.detectedLanguage,
@@ -98,37 +131,27 @@ class ActionManager {
             return nil
         }
 
-        // Create base request
-        var request = TranslationRequest(
-            text: queryText,
-            sourceLanguage: detectedLanguage.code,
-            targetLanguage: targetLanguage.code,
-            serviceType: "",
-            queryType: .translation
-        )
-
-        // Set service type based on processing type
-        switch type {
+        let serviceType: String = switch type {
         case .translate:
-            request.serviceType = translateService.serviceType().rawValue
+            translateService.serviceType().rawValue
         case .polish:
-            request.serviceType = polishService.serviceType().rawValue
+            polishService.serviceType().rawValue
         }
 
-        return request
+        return (queryText, detectedLanguage, targetLanguage, serviceType)
     }
 
     // MARK: - Streaming Service Methods
 
     /// Perform translation or polishing using a streaming service
     private func performStreamingService(
-        request: TranslationRequest,
+        params: (text: String, from: TranslationLanguage, to: TranslationLanguage, serviceType: String),
         type: ProcessingType,
         elementInfo: FocusedElementInfo
     ) async {
-        guard let service = QueryServiceFactory.shared.service(withTypeId: request.serviceType)
+        guard let service = QueryServiceFactory.shared.service(withTypeId: params.serviceType)
         else {
-            logError("Service type \(request.serviceType) not found")
+            logError("Service type \(params.serviceType) not found")
             return
         }
 
@@ -137,15 +160,42 @@ class ActionManager {
             return
         }
 
+        streamService.queryType = .translation
         if type == .polish {
-            streamService.overrideChatMessageBuilder = PolishingService().chatMessageDicts
+            streamService.overrideChatMessageBuilder = Self.polishingChatMessages
         }
 
         logInfo("Using model: \(streamService.model)")
 
         do {
             try Task.checkCancellation()
-            let contentStream = try await streamService.contentStreamTranslate(request: request)
+            let (prehandled, prehandledResult) = try await streamService.prehandleQueryText(
+                params.text,
+                from: params.from,
+                to: params.to
+            )
+            if prehandled, let error = prehandledResult.error {
+                throw error
+            }
+            let chatStream = streamService.chatStreamTranslate(
+                params.text,
+                from: params.from,
+                to: params.to
+            )
+            let contentStream = AsyncThrowingStream<String, Error> { continuation in
+                Task {
+                    do {
+                        for try await chatResult in chatStream {
+                            if let content = chatResult.content {
+                                continuation.yield(content)
+                            }
+                        }
+                        continuation.finish()
+                    } catch {
+                        continuation.finish(throwing: error)
+                    }
+                }
+            }
             try Task.checkCancellation()
             await replaceTextWithStream(contentStream, elementInfo: elementInfo)
         } catch {
@@ -156,6 +206,8 @@ class ActionManager {
             }
         }
     }
+
+    // swiftlint:enable line_length
 
     /// Replace text with streaming data
     @MainActor

@@ -81,9 +81,7 @@ final class QueryResults {
         ) : nil
         let plan = QueryPlan(rows: rows, reusing: combined)
         first = plan.first
-        if let reused = plan.reused { QueryUsageStore.shared.increaseQueryService(reused.service) }
         for row in plan.requests { start(row) }
-        QueryUsageStore.shared.increaseQueryCount(model.inputText)
     }
 
     func retry(_ row: ResultRowState) {
@@ -119,7 +117,6 @@ final class QueryResults {
             guard let self, let row, row.result === result else { return }
             receive(row, error: error, text: query, record: record, growth: growth)
         }
-        QueryUsageStore.shared.increaseQueryService(service)
     }
 
     func combinedStateChanged(_ row: ResultRowState) {
@@ -148,10 +145,6 @@ final class QueryResults {
         guard row === first, !text.isEmpty, row.consumeCompletion() else { return }
         if record, config.enableQueryRecords, let historyID {
             QueryRecordManager.shared.updateTranslatedResult(result, for: historyID, in: .history)
-        }
-        if result.dictionaryEntry != nil || result.translatedText?.isEmpty == false || result.htmlString?
-            .isEmpty == false {
-            VocabularyNotebookService.shared.append(queryModel: model, result: result)
         }
         if config.autoCopyFirstTranslatedText { row.copyWhenReady() }
     }

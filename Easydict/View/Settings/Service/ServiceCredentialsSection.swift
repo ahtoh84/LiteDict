@@ -185,10 +185,11 @@ private class ServiceValidationViewModel: ObservableObject {
 }
 
 #Preview {
-    ServiceCredentialsSection(service: BingService(), observeKeys: [.bingCookieKey], requiredKeys: []) {
+    let service = OpenAIService()
+    ServiceCredentialsSection(service: service, observeKeys: service.observeKeys) {
         SecureInputCell(
-            textFieldTitleKey: "service.configuration.bing.cookie.title",
-            key: .bingCookieKey
+            textFieldTitleKey: "service.configuration.api_key.title",
+            key: service.apiKeyKey
         )
     }
 }

@@ -51,9 +51,7 @@ struct StreamSettings: View {
                 )
             }
 
-            if !(service is AIToolService) {
-                ModelSettings(service: service, hasEndpoint: hasEndpoint)
-            }
+            ModelSettings(service: service, hasEndpoint: hasEndpoint)
             PickerCell(
                 titleKey: "service.configuration.openai.model.title",
                 selectionKey: service.modelKey,

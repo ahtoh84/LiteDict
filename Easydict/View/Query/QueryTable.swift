@@ -85,10 +85,7 @@ final class QueryTable: NSScrollView, NSTableViewDataSource, NSTableViewDelegate
         entries += rows.map(Entry.result)
         let active = Set(rows.map(ObjectIdentifier.init))
         cards = cards.filter { active.contains($0.key) }
-        input.placeholderText = QueryUsageStore.shared.queryCount > 100 ? "" : NSLocalizedString(
-            "query.input.placeholder",
-            comment: ""
-        )
+        input.placeholderText = NSLocalizedString("query.input.placeholder", comment: "")
         input.queryModel = model
         language.queryModel = model
         inputHeight = input.heightOfQueryView

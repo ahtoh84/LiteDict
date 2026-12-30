@@ -22,12 +22,6 @@ final class ServiceStore {
 
     static let shared = ServiceStore()
 
-    @MainActor private(set) lazy var httpTranslationAccess = HTTPTranslationAccess(
-        defaults: userDefaults,
-        domain: Bundle.main.bundleIdentifier ?? AppConstants.bundleID,
-        savedIDs: serviceIDsAcrossWindows()
-    )
-
     /// Returns added service type identifiers for the given window.
     /// - Parameter windowType: Window type to query.
     /// - Returns: Ordered service type identifiers.
@@ -51,7 +45,6 @@ final class ServiceStore {
         let allServiceTypesKey = serviceTypesKey(of: windowType)
         userDefaults.set(allServiceTypes, forKey: allServiceTypesKey)
         refreshCustomOpenAINames()
-        httpTranslationAccess.refresh(savedIDs: serviceIDsAcrossWindows())
     }
 
     /// Keep duplicates so each caller can apply its own ordering and membership rules.
@@ -140,7 +133,7 @@ final class ServiceStore {
                 uuid: identifier.uuid,
                 type: identifier.serviceType,
                 enabled: enabled,
-                enabledQuery: QueryUsageStore.shared.queryCount == 0,
+                enabledQuery: true,
                 windowType: windowType
             )
         info.enabled = enabled
@@ -286,7 +279,7 @@ final class ServiceStore {
                         uuid: identifier.uuid,
                         type: identifier.serviceType,
                         enabled: true,
-                        enabledQuery: QueryUsageStore.shared.queryCount == 0,
+                        enabledQuery: true,
                         windowType: windowType
                     )
 

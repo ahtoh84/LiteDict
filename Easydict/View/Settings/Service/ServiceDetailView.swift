@@ -12,18 +12,12 @@ import SwiftUI
 
 struct ServiceDetailView: View {
     let service: QueryService
-    var httpAddress: String?
 
     var body: some View {
         let configuration = service.configurationListItems() as? (any View)
-        if configuration != nil || httpAddress != nil {
+        if let configuration {
             Form {
-                if let httpAddress {
-                    HTTPRequestSection(service: service, address: httpAddress)
-                }
-                if let configuration {
-                    AnyView(configuration)
-                }
+                AnyView(configuration)
             }
             .formStyle(.grouped)
             // Grouped forms paint later rows over overlays attached to an earlier row.

@@ -626,20 +626,6 @@ extension QueryService {
             throw error
         }
 
-        // Free quota check for services requiring private API key.
-        if apiKeyRequirement().needsUserProvidedKey,
-           !hasPrivateAPIKey(),
-           !QueryUsageStore.shared.hasFreeQuotaLeft(self) {
-            let error = QueryError.error(
-                type: .api,
-                message: nil,
-                errorDataMessage: NSLocalizedString("error.insufficient_quota", comment: "")
-            )
-            currentResult.promptURL = link()
-            currentResult.error = error
-            throw error
-        }
-
         return (false, currentResult)
     }
 

@@ -17,15 +17,13 @@ import SwiftUI
 struct ServiceTab: View {
     // MARK: Internal
 
-    @Binding var showHTTP: Bool
-
     var body: some View {
         // Isolate the scope picker's adaptive sizing from repeated list layout during scrolling.
         GeometryReader { _ in
             VStack(spacing: 0) {
-                if visibleWindowTypes.count > 1 || server.listener != nil {
+                if visibleWindowTypes.count > 1 {
                     ServiceScopePicker(
-                        scope: scope, windowTypes: visibleWindowTypes, hasHTTP: server.listener != nil
+                        scope: scope, windowTypes: visibleWindowTypes
                     )
                     .padding(.horizontal, 20)
                     .padding(.vertical, 12)
@@ -42,9 +40,6 @@ struct ServiceTab: View {
         .onAppear {
             viewModel.syncVisibleWindowTypes(visibleWindowTypes)
         }
-        .onChange(of: server.listener) { _, listener in
-            if listener == nil { showHTTP = false }
-        }
         .onChange(of: locale) {
             viewModel.refreshServiceNames()
         }
@@ -56,8 +51,6 @@ struct ServiceTab: View {
     // MARK: Private
 
     @Environment(\.locale) private var locale
-    @ObservedObject private var server = VaporServer.shared
-    @State private var httpService: QueryService?
     @StateObject private var viewModel: ServiceTabViewModel = .init()
 
     @Default(.hideMainWindow) private var hideMainWindow
@@ -68,16 +61,13 @@ struct ServiceTab: View {
         .publisher(for: .serviceHasUpdated)
         .receive(on: DispatchQueue.main)
 
-    private var httpAddress: String? { showHTTP ? server.listener?.address : nil }
-
-    private var scope: Binding<ServiceScope> {
+    private var scope: Binding<QueryWindowType> {
         Binding(
-            get: { httpAddress == nil ? .window(viewModel.windowType) : .http },
+            get: { viewModel.windowType },
             set: { value in
                 // The segmented picker can write its binding during a SwiftUI update.
                 DispatchQueue.main.async {
-                    showHTTP = value == .http && server.listener != nil
-                    if case let .window(type) = value { viewModel.selectWindow(type) }
+                    viewModel.selectWindow(value)
                 }
             }
         )
@@ -92,19 +82,9 @@ struct ServiceTab: View {
     }
 
     private var serviceColumns: some View {
-        ZStack {
-            ServicePaneHost(isActive: httpAddress == nil) {
-                WindowServicePane()
-                    .environmentObject(viewModel)
-            }
-
-            if let listener = server.listener {
-                ServicePaneHost(isActive: showHTTP) {
-                    HTTPServicePane(address: listener.address, selection: $httpService)
-                }
-                // Recreate the HTTP root only when its immutable listener address changes.
-                .id(listener.address)
-            }
+        ServicePaneHost(isActive: true) {
+            WindowServicePane()
+                .environmentObject(viewModel)
         }
         .padding(.horizontal, 20)
     }
@@ -176,26 +156,6 @@ private struct WindowServicePane: View {
                 removeAction: viewModel.removeSelectedServices
             )
             .frame(maxWidth: .infinity, alignment: .leading)
-        }
-    }
-}
-
-// MARK: - HTTPServicePane
-
-private struct HTTPServicePane: View {
-    let address: String
-
-    @Binding var selection: QueryService?
-
-    var body: some View {
-        ServiceColumns {
-            HTTPServiceList(selection: $selection)
-        } detail: {
-            if let selection {
-                ServiceDetailView(service: selection, httpAddress: address)
-            } else {
-                HTTPAccessNotice()
-            }
         }
     }
 }
@@ -324,22 +284,14 @@ private struct WindowConfigurationRow: View {
     }
 }
 
-// MARK: - ServiceScope
-
-private enum ServiceScope: Hashable {
-    case window(QueryWindowType)
-    case http
-}
-
 // MARK: - ServiceScopePicker
 
 private struct ServiceScopePicker: View {
     // MARK: Internal
 
-    @Binding var scope: ServiceScope
+    @Binding var scope: QueryWindowType
 
     let windowTypes: [QueryWindowType]
-    let hasHTTP: Bool
 
     var body: some View {
         ViewThatFits(in: .horizontal) {
@@ -354,10 +306,7 @@ private struct ServiceScopePicker: View {
         Picker(selection: $scope) {
             ForEach(windowTypes, id: \.rawValue) { windowType in
                 Text(windowType.localizedStringResource)
-                    .tag(ServiceScope.window(windowType))
-            }
-            if hasHTTP {
-                Text(verbatim: "HTTP").tag(ServiceScope.http)
+                    .tag(windowType)
             }
         } label: {
             Text("setting.tab.service")
