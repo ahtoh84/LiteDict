@@ -50,18 +50,13 @@ enum WordAudioCache {
     static func asset(
         source: String,
         for pronunciation: Pronunciation,
-        serviceType: ServiceType,
-        preferYoudao: Bool
+        serviceType: ServiceType
     ) async throws
         -> AVURLAsset {
         let text = pronunciation.text
         let language = pronunciation.language
         let accent = pronunciation.accent
         let isWord = text.isEnglishWord(withLanguage: language)
-        if isWord && preferYoudao {
-            let preferred = fileURL(text, language: language, accent: accent, serviceType: .youdao)
-            if FileManager.default.fileExists(atPath: preferred.path) { return try await localAsset(preferred) }
-        }
         if source.hasPrefix("/") {
             return try await localAsset(URL(fileURLWithPath: source))
         }

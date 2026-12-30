@@ -35,7 +35,6 @@ final class ResultRowState {
     private(set) var document: DictionaryDocument?
     private(set) var showReplacement = false
     private(set) var dictionaryFailed = false
-    private(set) var addedToAnki = false
     let player = PronunciationPlayer()
 
     var result: QueryResult { service.result }
@@ -84,7 +83,6 @@ final class ResultRowState {
         dictionaryFailed = false
         markdownOverride = nil
         pendingCopy = false
-        addedToAnki = false
         let actions: [ActionType] = [.autoSelectQuery, .shortcutQuery, .invokeQuery]
         showReplacement = actions.contains(result.queryModel.actionType) && EventMonitor.shared.isSelectedTextEditable
     }
@@ -153,19 +151,6 @@ final class ResultRowState {
         player.stop()
         pronunciation?.stop()
         pronunciation = nil
-    }
-
-    func addToAnki() {
-        guard !addedToAnki else { return }
-        addedToAnki = true
-        let point = NSEvent.mouseLocation
-        AnkiConnectClient.shared.addNote(with: result) { [weak self, weak result, revision] success, message in
-            if let self, result === self.result, revision == self.revision, isCurrent {
-                addedToAnki = success
-                onChange?()
-            }
-            AppToast.banner(message, kind: success ? .success : .error, near: point)
-        }
     }
 
     func copyWhenReady() {

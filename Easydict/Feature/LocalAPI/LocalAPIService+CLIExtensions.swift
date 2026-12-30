@@ -402,59 +402,10 @@ extension LocalAPIService {
     // MARK: - Anki
 
     func addToAnki(payload: CLIAnkiPayload) async throws -> CLIAnkiResult {
-        let resolvedType = resolveServiceTypeID(payload.serviceType)
-        guard let service = QueryServiceFactory.shared.service(withTypeId: resolvedType) else {
-            throw LocalAPIError(
-                code: .unsupportedService,
-                message: "Unsupported service type: \(resolvedType)"
-            )
-        }
-
-        let (resolvedFrom, resolvedTo) = try await resolveLanguages(
-            text: payload.text,
-            sourceLanguage: payload.sourceLanguage,
-            targetLanguage: payload.targetLanguage
+        throw LocalAPIError(
+            code: .unsupportedService,
+            message: "Anki Connect is not supported in LiteDict"
         )
-
-        let request = TranslationRequest(
-            text: payload.text,
-            sourceLanguage: resolvedFrom.code,
-            targetLanguage: resolvedTo.code,
-            serviceType: resolvedType,
-            queryType: []
-        )
-
-        let (output, queryResult) = try await executeTranslation(
-            service: service,
-            request: request,
-            stream: false,
-            recordVocabulary: false,
-            onChunk: { _ in }
-        )
-
-        guard let queryResult else {
-            throw LocalAPIError(code: .serviceError, message: "No query result available for Anki")
-        }
-
-        let ankiAction = await addAnkiNote(result: queryResult)
-        if !ankiAction.ok {
-            throw LocalAPIError(code: .serviceError, message: ankiAction.message ?? "Failed to add note to Anki")
-        }
-
-        return CLIAnkiResult(
-            ok: true,
-            message: ankiAction.message ?? "Added to Anki",
-            serviceType: resolvedType,
-            translatedText: output.translatedText
-        )
-    }
-
-    func addAnkiNote(result: QueryResult) async -> CLIActionResult {
-        await withCheckedContinuation { continuation in
-            AnkiConnectClient.shared.addNote(with: result) { success, message in
-                continuation.resume(returning: CLIActionResult(ok: success, message: message))
-            }
-        }
     }
 
     // MARK: Private

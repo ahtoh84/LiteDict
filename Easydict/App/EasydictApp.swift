@@ -9,7 +9,6 @@
 import Combine
 import Darwin
 import Defaults
-import Sparkle
 import SwiftUI
 
 // MARK: - EasydictEntry
@@ -140,12 +139,8 @@ struct EasydictApp: App {
     @MainActor
     private static func performPostLaunchTasks() {
         StreamSubscriptions.shared.reload()
-        _ = httpCLIObservation // Initial emission also configures window services.
+        _ = httpCLIObservation // Initial emission also configures window services and CLI catalogs.
         _ = configurationObserver
-        ClaudeCodeService.catalogStore.startAutomaticRefresh()
-        GitHubCopilotService.catalogStore.startAutomaticRefresh()
-        CodexService.catalogStore.startAutomaticRefresh()
-        AntigravityCLIService.catalogStore.startAutomaticRefresh()
         CLIServer.shared.start()
         Task.detached(priority: .utility) {
             CrashReportArchiver.shared.archiveSystemCrashReports()
@@ -157,10 +152,7 @@ struct EasydictApp: App {
     /// Persist queued writes synchronously; an asynchronous task may not run before exit.
     @MainActor
     private static func performTerminationTasks() {
-        ClaudeCodeService.catalogStore.stopAutomaticRefresh()
-        GitHubCopilotService.catalogStore.stopAutomaticRefresh()
-        CodexService.catalogStore.stopAutomaticRefresh()
-        AntigravityCLIService.catalogStore.stopAutomaticRefresh()
+        CLIService.stopCatalogRefreshes()
         ClaudeCodeRunner.shutdownSync()
         CodexAppServer.shared.shutdownSync()
         GitHubCopilotACPClient.shared.shutdownSync()

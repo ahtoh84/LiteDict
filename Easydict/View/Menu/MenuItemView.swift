@@ -8,7 +8,6 @@
 
 import Defaults
 import SFSafeSymbols
-import Sparkle
 import SwiftUI
 
 // MARK: - MenuItemView
@@ -251,22 +250,6 @@ private struct MenuItemBuilder: View {
             }
         }
     }
-}
-
-// MARK: - MenuItemStore
-
-final class MenuItemStore: ObservableObject {
-    // MARK: Lifecycle
-
-    init() {
-        AppUpdater.shared.updater
-            .publisher(for: \.canCheckForUpdates)
-            .assign(to: &$canCheckForUpdates)
-    }
-
-    // MARK: Internal
-
-    @Published var canCheckForUpdates = false
 }
 
 #Preview {

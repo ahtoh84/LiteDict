@@ -76,14 +76,7 @@ extension Defaults.Keys {
     )
     static let defaultTTSServiceType = Key<TTSServiceType>(
         "EZConfiguration_kDefaultTTSServiceTypeKey",
-        default: TTSServiceType.youdao
-    )
-    /// When enabled, English words are spoken via Youdao TTS regardless of the
-    /// configured default TTS service. Defaults to `true` to preserve the long
-    /// standing behavior of using Youdao's high quality dictionary recordings.
-    static let preferYoudaoTTSForEnglishWord = Key<Bool>(
-        "EZConfiguration_kPreferYoudaoTTSForEnglishWordKey",
-        default: true
+        default: TTSServiceType.apple
     )
     static let showGoogleQuickLink = Key<Bool>("EZConfiguration_kShowGoogleLinkKey", default: true)
     static let showEudicQuickLink = Key<Bool>("EZConfiguration_kShowEudicLinkKey", default: false)
@@ -94,7 +87,6 @@ extension Defaults.Keys {
         "EZConfiguration_kShowSettingQuickLink", default: true
     )
     static let hideMenuBarIcon = Key<Bool>("EZConfiguration_kHideMenuBarIconKey", default: false)
-    static let includeBetaUpdates = Key<Bool>("EZConfiguration_kIncludeBetaUpdatesKey", default: false)
     static let fixedWindowPosition = Key<WindowPosition>(
         "EZConfiguration_kShowFixedWindowPositionKey",
         default: .right
@@ -159,20 +151,6 @@ extension Defaults.Keys {
     static var enableHTTPServer = Key<Bool>("enableHTTPServer", default: false)
     static var httpPort = Key<String>("httpPort", default: "8080")
 
-    static var enableAnkiConnect = Key<Bool>("enableAnkiConnect", default: false)
-    static var ankiConnectEndpoint = Key<String>(
-        "ankiConnectEndpoint",
-        default: "http://127.0.0.1:8765"
-    )
-    static var ankiConnectDeck = Key<String>("ankiConnectDeck", default: "Default")
-    static var ankiConnectModel = Key<String>("ankiConnectModel", default: "Basic")
-    static var ankiConnectFrontField = Key<String>("ankiConnectFrontField", default: "Front")
-    static var ankiConnectBackField = Key<String>("ankiConnectBackField", default: "Back")
-    static var ankiConnectModelFields = Key<[String]>("ankiConnectModelFields", default: [])
-    static var ankiConnectFieldMappings = Key<[AnkiFieldMapping]>(
-        "ankiConnectFieldMappings",
-        default: []
-    )
     static var enableVocabularyNotebook = Key<Bool>("enableVocabularyNotebook", default: false)
     static var vocabularyNotebookDirectory = Key<String>("vocabularyNotebookDirectory", default: "")
 

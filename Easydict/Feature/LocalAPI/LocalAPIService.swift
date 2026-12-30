@@ -162,11 +162,7 @@ final class LocalAPIService: @unchecked Sendable {
 
         var ankiResult: CLIActionResult?
         if payload.addToAnki {
-            if let queryResult {
-                ankiResult = await addAnkiNote(result: queryResult)
-            } else {
-                ankiResult = CLIActionResult(ok: false, message: "No query result available for Anki")
-            }
+            ankiResult = CLIActionResult(ok: false, message: "Anki Connect is not supported in LiteDict")
         }
 
         return CLITranslateResult(

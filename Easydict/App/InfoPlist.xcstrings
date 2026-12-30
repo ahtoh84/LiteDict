@@ -1,366 +1,366 @@
 {
-  "sourceLanguage" : "en",
-  "strings" : {
-    "CFBundleDisplayName" : {
-      "comment" : "Bundle display name",
-      "extractionState" : "extracted_with_value",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "LiteDict"
+  "sourceLanguage": "en",
+  "strings": {
+    "CFBundleDisplayName": {
+      "comment": "Bundle display name",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LiteDict"
           }
         },
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "LiteDict"
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "LiteDict"
           }
         },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "LiteDict"
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LiteDict"
           }
         },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "LiteDict"
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LiteDict"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "LiteDict"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LiteDict"
           }
         },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "LiteDict"
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LiteDict"
           }
         },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "LiteDict"
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LiteDict"
           }
         },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "LiteDict"
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LiteDict"
           }
         },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "LiteDict"
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LiteDict"
           }
         },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "LiteDict"
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LiteDict"
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "LiteDict"
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LiteDict"
           }
         },
-        "ur" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "LiteDict"
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LiteDict"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "LiteDict"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LiteDict"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "LiteDict"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LiteDict"
           }
         }
       }
     },
-    "CFBundleName" : {
-      "comment" : "Bundle name",
-      "extractionState" : "extracted_with_value",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "LiteDict"
+    "CFBundleName": {
+      "comment": "Bundle name",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LiteDict"
           }
         },
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "LiteDict"
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "LiteDict"
           }
         },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "LiteDict"
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LiteDict"
           }
         },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "LiteDict"
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LiteDict"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "LiteDict"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LiteDict"
           }
         },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "LiteDict"
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LiteDict"
           }
         },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "LiteDict"
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LiteDict"
           }
         },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "LiteDict"
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LiteDict"
           }
         },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "LiteDict"
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LiteDict"
           }
         },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "LiteDict"
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LiteDict"
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "LiteDict"
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LiteDict"
           }
         },
-        "ur" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "LiteDict"
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LiteDict"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "LiteDict"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LiteDict"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "LiteDict"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LiteDict"
           }
         }
       }
     },
-    "NSAppleEventsUsageDescription" : {
-      "comment" : "Privacy - AppleEvents Sending Usage Description",
-      "extractionState" : "extracted_with_value",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Easydict benötigt die Berechtigung, AppleScript auszuführen."
+    "NSAppleEventsUsageDescription": {
+      "comment": "Privacy - AppleEvents Sending Usage Description",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LiteDict benötigt die Berechtigung, AppleScript auszuführen."
           }
         },
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Easydict requires permission to execute AppleScript."
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "LiteDict requires permission to execute AppleScript."
           }
         },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Easydict requiere permiso para ejecutar AppleScript."
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LiteDict requiere permiso para ejecutar AppleScript."
           }
         },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Easydict a besoin de votre autorisation pour exécuter des scripts AppleScript."
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LiteDict a besoin de votre autorisation pour exécuter des scripts AppleScript."
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Easydict richiede l’autorizzazione per eseguire script AppleScript."
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LiteDict richiede l’autorizzazione per eseguire script AppleScript."
           }
         },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Easydict が AppleScript を実行するには権限が必要です。"
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LiteDict が AppleScript を実行するには権限が必要です。"
           }
         },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Easydict에서 AppleScript를 실행하려면 권한이 필요합니다."
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LiteDict에서 AppleScript를 실행하려면 권한이 필요합니다."
           }
         },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "O Easydict precisa de permissão para executar scripts AppleScript."
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O LiteDict precisa de permissão para executar scripts AppleScript."
           }
         },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Приложению Easydict нужно разрешение на выполнение сценариев AppleScript."
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Приложению LiteDict нужно разрешение на выполнение сценариев AppleScript."
           }
         },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Easydict vyžaduje povolenie na vykonanie AppleScriptu."
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LiteDict vyžaduje povolenie na vykonanie AppleScriptu."
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Easydict, AppleScript çalıştırmak için izin gerektirir."
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LiteDict, AppleScript çalıştırmak için izin gerektirir."
           }
         },
-        "ur" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Easydict کو AppleScript چلانے کے لیے اجازت درکار ہے۔"
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LiteDict کو AppleScript چلانے کے لیے اجازت درکار ہے۔"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Easydict 需要权限来执行 AppleScript。"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LiteDict 需要权限来执行 AppleScript。"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Easydict 需要權限來執行 AppleScript。"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LiteDict 需要權限來執行 AppleScript。"
           }
         }
       }
     },
-    "NSHumanReadableCopyright" : {
-      "comment" : "Copyright (human-readable)",
-      "extractionState" : "extracted_with_value",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Based on Easydict (GPLv3) · Copyright © 2023-2026 tisfeng · Modified by ahtoh84"
+    "NSHumanReadableCopyright": {
+      "comment": "Copyright (human-readable)",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Based on Easydict (GPLv3) · Copyright © 2023-2026 tisfeng · Modified by ahtoh84"
           }
         },
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Based on Easydict (GPLv3) · Copyright © 2023-2026 tisfeng · Modified by ahtoh84"
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Based on Easydict (GPLv3) · Copyright © 2023-2026 tisfeng · Modified by ahtoh84"
           }
         },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Based on Easydict (GPLv3) · Copyright © 2023-2026 tisfeng · Modified by ahtoh84"
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Based on Easydict (GPLv3) · Copyright © 2023-2026 tisfeng · Modified by ahtoh84"
           }
         },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Based on Easydict (GPLv3) · Copyright © 2023-2026 tisfeng · Modified by ahtoh84"
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Based on Easydict (GPLv3) · Copyright © 2023-2026 tisfeng · Modified by ahtoh84"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Based on Easydict (GPLv3) · Copyright © 2023-2026 tisfeng · Modified by ahtoh84"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Based on Easydict (GPLv3) · Copyright © 2023-2026 tisfeng · Modified by ahtoh84"
           }
         },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Based on Easydict (GPLv3) · Copyright © 2023-2026 tisfeng · Modified by ahtoh84"
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Based on Easydict (GPLv3) · Copyright © 2023-2026 tisfeng · Modified by ahtoh84"
           }
         },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Based on Easydict (GPLv3) · Copyright © 2023-2026 tisfeng · Modified by ahtoh84"
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Based on Easydict (GPLv3) · Copyright © 2023-2026 tisfeng · Modified by ahtoh84"
           }
         },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Based on Easydict (GPLv3) · Copyright © 2023-2026 tisfeng · Modified by ahtoh84"
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Based on Easydict (GPLv3) · Copyright © 2023-2026 tisfeng · Modified by ahtoh84"
           }
         },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Based on Easydict (GPLv3) · Copyright © 2023-2026 tisfeng · Modified by ahtoh84"
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Based on Easydict (GPLv3) · Copyright © 2023-2026 tisfeng · Modified by ahtoh84"
           }
         },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Based on Easydict (GPLv3) · Copyright © 2023-2026 tisfeng · Modified by ahtoh84"
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Based on Easydict (GPLv3) · Copyright © 2023-2026 tisfeng · Modified by ahtoh84"
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Based on Easydict (GPLv3) · Copyright © 2023-2026 tisfeng · Modified by ahtoh84"
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Based on Easydict (GPLv3) · Copyright © 2023-2026 tisfeng · Modified by ahtoh84"
           }
         },
-        "ur" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Based on Easydict (GPLv3) · Copyright © 2023-2026 tisfeng · Modified by ahtoh84"
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Based on Easydict (GPLv3) · Copyright © 2023-2026 tisfeng · Modified by ahtoh84"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "基于 Easydict (GPLv3) · Copyright © 2023-2026 tisfeng · Modified by ahtoh84"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "基于 Easydict (GPLv3) · Copyright © 2023-2026 tisfeng · Modified by ahtoh84"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "基於 Easydict (GPLv3) · Copyright © 2023-2026 tisfeng · Modified by ahtoh84"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "基於 Easydict (GPLv3) · Copyright © 2023-2026 tisfeng · Modified by ahtoh84"
           }
         }
       }
     }
   },
-  "version" : "1.0"
+  "version": "1.0"
 }

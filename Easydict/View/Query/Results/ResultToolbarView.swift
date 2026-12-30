@@ -23,11 +23,6 @@ final class ResultToolbarView: NSView {
             replace.replaceSelectedText(text)
             row.onReplace?()
         }
-        anki.toolTip = NSLocalizedString("anki.connect.add_button", comment: "")
-        anki.clickBlock = { [weak self] button in
-            button.isEnabled = false
-            self?.row?.addToAnki()
-        }
         markdown.clickAction = { [weak self] in self?.onToggleMarkdown?() }
         updateColors()
     }
@@ -70,8 +65,6 @@ final class ResultToolbarView: NSView {
         if row.usesDictionary, row.result.htmlString?.isEmpty != false { link.isEnabled = false }
         replace.isHidden = !row.showReplacement
         replace.isEnabled = presentation.canPlay
-        anki.isHidden = !presentation.hasAnki
-        anki.isEnabled = !row.addedToAnki
         markdown.isHidden = !presentation.hasMarkdownToggle
         markdown.markdownEnabled = row.markdown
         markdown.isEnabled = presentation.canPlay
@@ -85,10 +78,9 @@ final class ResultToolbarView: NSView {
     private let copyButton = CopyButton(frame: .zero)
     private let link = OpenLinkButton(frame: .zero)
     private let replace = ReplaceTextButton(frame: .zero)
-    private let anki = QueryButton.symbol(AnkiConnectClient.addNoteButtonSymbolName)
     private let markdown = MarkdownToggleButton(frame: .zero)
 
-    private var buttons: [NSButton] { [audio, copyButton, link, replace, anki, markdown] }
+    private var buttons: [NSButton] { [audio, copyButton, link, replace, markdown] }
 
     private func updateColors() {
         link.image = NSImage.querySymbol(.link)?

@@ -70,11 +70,9 @@ struct DiagnosticSettings: Encodable {
         let enableQueryRecords = Defaults[.enableQueryRecords]
         let allowCrashLog = Defaults[.allowCrashLog]
         let allowAnalytics = Defaults[.allowAnalytics]
-        let includeBetaUpdates = Defaults[.includeBetaUpdates]
         let enableBetaFeature = Defaults[.enableBetaFeature]
         let interfaceLanguage = AppLanguage.current.rawValue
         let launchAtLogin = LaunchAtLogin.isEnabled
-        let automaticallyChecksForUpdates = AppUpdater.shared.updater.automaticallyChecksForUpdates
     }
 
     struct Windows: Encodable {
@@ -177,21 +175,12 @@ struct DiagnosticSettings: Encodable {
         let autoPlayAudio = Defaults[.autoPlayAudio]
         let pronunciation = String(describing: Defaults[.pronunciation])
         let defaultTTSServiceType = Defaults[.defaultTTSServiceType].rawValue
-        let preferYoudaoTTSForEnglishWord = Defaults[.preferYoudaoTTSForEnglishWord]
     }
 
     struct Integrations: Encodable {
         let enableHTTPServer = Defaults[.enableHTTPServer]
-        let enableAnkiConnect = Defaults[.enableAnkiConnect]
         let enableVocabularyNotebook = Defaults[.enableVocabularyNotebook]
         let httpPort = UInt16(Defaults[.httpPort])
-        let ankiEndpointConfigured = !Defaults[.ankiConnectEndpoint].isEmpty
-        let ankiDeckConfigured = !Defaults[.ankiConnectDeck].isEmpty
-        let ankiFrontFieldConfigured = !Defaults[.ankiConnectFrontField].isEmpty
-        let ankiBackFieldConfigured = !Defaults[.ankiConnectBackField].isEmpty
-        let ankiModelConfigured = !Defaults[.ankiConnectModel].isEmpty
-        let ankiModelFieldCount = Defaults[.ankiConnectModelFields].count
-        let ankiMappingCount = Defaults[.ankiConnectFieldMappings].count
         let vocabularyDirectoryConfigured = !Defaults[.vocabularyNotebookDirectory].isEmpty
         let mdictCount = Defaults[.mdictDictionaries].count
     }

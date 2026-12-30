@@ -10,18 +10,21 @@ import Combine
 import SFSafeSymbols
 import SwiftUI
 
+// MARK: - DisabledAppDisplayInfo
+
+private struct DisabledAppDisplayInfo {
+    let icon: NSImage
+    let name: String
+}
+
 // MARK: - DisabledAppViewModel
 
+@MainActor
 private class DisabledAppViewModel: ObservableObject {
-    // MARK: Lifecycle
-
-    init() {
-        fetchDisabledApps()
-    }
-
     // MARK: Internal
 
     @Published var appModelList: [AppTriggerConfig] = []
+    @Published var appInfoByBundleID: [String: DisabledAppDisplayInfo] = [:]
     @Published var selectedAppModels: Set<AppTriggerConfig> = []
     @Published var isShowImportErrorAlert = false
 
@@ -32,13 +35,14 @@ private class DisabledAppViewModel: ObservableObject {
         }
     }
 
-    func fetchDisabledApps() {
+    func fetchDisabledApps() async {
         let allAppModelList = AppTriggerStore.rules
-
-        appModelList = allAppModelList.compactMap { appModel in
-            let url = NSWorkspace.shared.urlForApplication(withBundleIdentifier: appModel.appBundleID)
-            return url == nil ? nil : appModel
-        }
+        let resolved = await Task.detached(priority: .userInitiated) {
+            Self.resolveApps(allAppModelList)
+        }.value
+        guard !Task.isCancelled else { return }
+        appModelList = resolved.models
+        appInfoByBundleID = resolved.info
     }
 
     func saveDisabledApps() {
@@ -64,6 +68,9 @@ private class DisabledAppViewModel: ObservableObject {
         guard let selectAppModel = disabledAppModel(from: url) else { return }
         guard !appModelList.contains(selectAppModel) else { return }
         appModelList.append(selectAppModel)
+        if let info = Self.displayInfo(for: url) {
+            appInfoByBundleID[selectAppModel.appBundleID] = info
+        }
         saveDisabledApps()
     }
 
@@ -73,6 +80,34 @@ private class DisabledAppViewModel: ObservableObject {
         appModel.appBundleID = bundle.bundleIdentifier ?? ""
         appModel.triggerType = []
         return appModel
+    }
+
+    // MARK: Private
+
+    private nonisolated static func resolveApps(
+        _ rules: [AppTriggerConfig]
+    )
+        -> (models: [AppTriggerConfig], info: [String: DisabledAppDisplayInfo]) {
+        let workspace = NSWorkspace.shared
+        var models: [AppTriggerConfig] = []
+        var info: [String: DisabledAppDisplayInfo] = [:]
+        for appModel in rules {
+            guard let appURL = workspace.urlForApplication(withBundleIdentifier: appModel.appBundleID) else {
+                continue
+            }
+            models.append(appModel)
+            if let display = displayInfo(for: appURL) {
+                info[appModel.appBundleID] = display
+            }
+        }
+        return (models, info)
+    }
+
+    private nonisolated static func displayInfo(for appURL: URL) -> DisabledAppDisplayInfo? {
+        let icon = NSWorkspace.shared.icon(forFile: appURL.path(percentEncoded: false))
+        let name = Bundle(url: appURL)?.applicationName
+            ?? appURL.deletingPathExtension().lastPathComponent
+        return DisabledAppDisplayInfo(icon: icon, name: name)
     }
 }
 
@@ -142,6 +177,9 @@ struct DisabledAppSettingsSheet: View {
             appListViewWithToolbar
         }
         .environmentObject(disabledAppViewModel)
+        .task {
+            await disabledAppViewModel.fetchDisabledApps()
+        }
     }
 
     // MARK: Private
@@ -216,7 +254,7 @@ private struct BlockAppItemView: View {
     // MARK: Lifecycle
 
     init(with appModel: AppTriggerConfig) {
-        _appItemViewModel = StateObject(wrappedValue: AppItemViewModel(appModel: appModel))
+        self.appModel = appModel
     }
 
     // MARK: Internal
@@ -224,13 +262,20 @@ private struct BlockAppItemView: View {
     @EnvironmentObject var disabledAppViewModel: DisabledAppViewModel
 
     var body: some View {
+        let info = disabledAppViewModel.appInfoByBundleID[appModel.appBundleID]
         HStack(alignment: .center) {
-            Image(nsImage: appItemViewModel.appIcon)
-                .resizable()
-                .scaledToFit()
-                .frame(width: 24, height: 24)
+            if let icon = info?.icon {
+                Image(nsImage: icon)
+                    .resizable()
+                    .scaledToFit()
+                    .frame(width: 24, height: 24)
+            } else {
+                Image(systemSymbol: .appDashed)
+                    .frame(width: 24, height: 24)
+                    .foregroundStyle(.secondary)
+            }
 
-            Text(appItemViewModel.appName)
+            Text(info?.name ?? appModel.appBundleID)
 
             Spacer()
         }
@@ -242,40 +287,7 @@ private struct BlockAppItemView: View {
 
     // MARK: Private
 
-    @StateObject private var appItemViewModel: AppItemViewModel
-}
-
-// MARK: - AppItemViewModel
-
-private class AppItemViewModel: ObservableObject {
-    // MARK: Lifecycle
-
-    init(appModel: AppTriggerConfig) {
-        self.appModel = appModel
-        getAppBundleInfo()
-    }
-
-    // MARK: Internal
-
-    @Published var appIcon = NSImage()
-
-    @Published var appName = ""
-
-    var appModel: AppTriggerConfig
-
-    func getAppBundleInfo() {
-        let appBundleId = appModel.appBundleID
-        let workspace = NSWorkspace.shared
-        let appURL = workspace.urlForApplication(withBundleIdentifier: appBundleId)
-        guard let appURL else { return }
-
-        let appPath = NSWorkspace.shared.urlForApplication(withBundleIdentifier: appBundleId)
-        guard let appPath else { return }
-        appIcon = workspace.icon(forFile: appPath.path(percentEncoded: false))
-
-        guard let appBundle = Bundle(url: appURL) else { return }
-        appName = appBundle.applicationName
-    }
+    private let appModel: AppTriggerConfig
 }
 
 #Preview {

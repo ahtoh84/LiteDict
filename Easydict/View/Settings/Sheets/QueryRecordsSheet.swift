@@ -95,19 +95,19 @@ struct QueryRecordsSheet: View {
         .borderedCard()
         .padding(16)
         .onReceive(
-            Defaults.publisher(.favorites)
+            Defaults.publisher(.favorites, options: [])
                 .receive(on: DispatchQueue.main)
         ) { change in
             favorites = change.newValue
         }
         .onReceive(
-            Defaults.publisher(.queryHistory)
+            Defaults.publisher(.queryHistory, options: [])
                 .receive(on: DispatchQueue.main)
         ) { change in
             history = change.newValue
         }
-        .onAppear {
-            loadRecords()
+        .task {
+            await loadRecordsAsync()
         }
     }
 
@@ -173,6 +173,19 @@ struct QueryRecordsSheet: View {
         }
     }
 
+    /// Loads the favorites and history data off the main thread.
+    private func loadRecordsAsync() async {
+        let loaded = await Task.detached(priority: .userInitiated) {
+            (
+                QueryRecordManager.shared.getAllRecords(for: .favorites),
+                QueryRecordManager.shared.getAllRecords(for: .history)
+            )
+        }.value
+        guard !Task.isCancelled else { return }
+        favorites = loaded.0
+        history = loaded.1
+    }
+
     /// Loads the favorites and history data for display.
     private func loadRecords() {
         favorites = QueryRecordManager.shared.getAllRecords(for: .favorites)
@@ -190,13 +203,17 @@ struct QueryRecordsSheet: View {
             guard response == .OK, let url = savePanel.url else {
                 return
             }
-            let records = QueryRecordManager.shared.getAllRecords(for: type)
-            let csv = QueryRecordCSV.encode(records)
-            do {
-                try csv.write(to: url, atomically: true, encoding: .utf8)
-                NSWorkspace.shared.selectFile(url.path, inFileViewerRootedAtPath: "")
-            } catch {
-                logError("Export records failed: \(error)")
+            Task.detached(priority: .userInitiated) {
+                let records = QueryRecordManager.shared.getAllRecords(for: type)
+                let csv = QueryRecordCSV.encode(records)
+                do {
+                    try csv.write(to: url, atomically: true, encoding: .utf8)
+                    await MainActor.run {
+                        NSWorkspace.shared.selectFile(url.path, inFileViewerRootedAtPath: "")
+                    }
+                } catch {
+                    logError("Export records failed: \(error)")
+                }
             }
         }
     }
@@ -205,7 +222,7 @@ struct QueryRecordsSheet: View {
     private func suggestedExportFileName(for type: QueryRecordManager.RecordType) -> String {
         let typeName: String = type == .favorites ? "Favorites" : "History"
         let dateString = Self.exportFileNameFormatter.string(from: Date())
-        return "Easydict \(typeName) \(dateString).csv"
+        return "LiteDict \(typeName) \(dateString).csv"
     }
 }
 

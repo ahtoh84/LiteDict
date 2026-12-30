@@ -166,6 +166,18 @@ class CLIService: StreamService {
     @MainActor
     static func updateRuntimes() {
         let enabled = enabledServiceTypes()
+        syncCatalogRefresh(for: .claudeCode, enabled: enabled.contains(.claudeCode)) {
+            ClaudeCodeService.catalogStore
+        }
+        syncCatalogRefresh(for: .gitHubCopilot, enabled: enabled.contains(.gitHubCopilot)) {
+            GitHubCopilotService.catalogStore
+        }
+        syncCatalogRefresh(for: .codexCLI, enabled: enabled.contains(.codexCLI)) {
+            CodexService.catalogStore
+        }
+        syncCatalogRefresh(for: .antigravityCLI, enabled: enabled.contains(.antigravityCLI)) {
+            AntigravityCLIService.catalogStore
+        }
         ClaudeCodeRunner.configure(enabled: enabled.contains(.claudeCode))
         runtimeRevision += 1
         let revision = runtimeRevision
@@ -176,6 +188,16 @@ class CLIService: StreamService {
         Task {
             await AntigravityCLI.configure(enabled: enabled.contains(.antigravityCLI), revision: revision)
         }
+    }
+
+    @MainActor
+    static func stopCatalogRefreshes() {
+        let active = activeCatalogProviders
+        activeCatalogProviders.removeAll()
+        if active.contains(.claudeCode) { ClaudeCodeService.catalogStore.stopAutomaticRefresh() }
+        if active.contains(.gitHubCopilot) { GitHubCopilotService.catalogStore.stopAutomaticRefresh() }
+        if active.contains(.codexCLI) { CodexService.catalogStore.stopAutomaticRefresh() }
+        if active.contains(.antigravityCLI) { AntigravityCLIService.catalogStore.stopAutomaticRefresh() }
     }
 
     func collectOCRText(
@@ -227,6 +249,23 @@ class CLIService: StreamService {
 
     // MARK: Private
 
+    @MainActor private static var activeCatalogProviders: Set<ServiceType> = []
+
     // Actor messages from successive settings changes can arrive out of order.
     @MainActor private static var runtimeRevision = 0
+
+    @MainActor
+    private static func syncCatalogRefresh(
+        for serviceType: ServiceType,
+        enabled: Bool,
+        store: () -> CLIModelCatalogStore
+    ) {
+        if enabled {
+            if activeCatalogProviders.insert(serviceType).inserted {
+                store().startAutomaticRefresh()
+            }
+        } else if activeCatalogProviders.remove(serviceType) != nil {
+            store().stopAutomaticRefresh()
+        }
+    }
 }

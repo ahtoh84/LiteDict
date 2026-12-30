@@ -45,6 +45,7 @@ final class HostWindowManager {
         window.center()
 
         let wrappedContent = content()
+            .scrollContentBackground(.hidden)
             .appLanguage { [weak window] in
                 window?.title = title ?? NSLocalizedString(windowId, comment: "")
             }
@@ -54,6 +55,7 @@ final class HostWindowManager {
             )
 
         window.contentView = NSHostingView(rootView: wrappedContent)
+        installGlassBackground(on: window)
 
         let windowController = NSWindowController(window: window)
         windowControllers[windowId] = windowController
@@ -70,6 +72,25 @@ final class HostWindowManager {
     // MARK: Private
 
     private var windowControllers: [String: NSWindowController] = [:]
+
+    private func installGlassBackground(on window: NSWindow) {
+        let reduceTransparency = NSWorkspace.shared.accessibilityDisplayShouldReduceTransparency
+        guard #available(macOS 26.0, *),
+              let themeFrame = window.contentView?.superview
+        else { return }
+
+        window.isOpaque = reduceTransparency
+        window.backgroundColor = reduceTransparency ? .windowBackgroundColor : .clear
+
+        let glass = NSGlassEffectView(frame: themeFrame.bounds)
+        glass.cornerRadius = 16
+        glass.autoresizingMask = [.width, .height]
+        glass.wantsLayer = true
+        glass.layer?.zPosition = -1000
+        QueryColors.applyGlassStyle(to: glass, appearance: window.effectiveAppearance)
+        glass.isHidden = reduceTransparency
+        themeFrame.addSubview(glass, positioned: .below, relativeTo: nil)
+    }
 }
 
 // MARK: - Window Creation Methods

@@ -12,11 +12,9 @@ import Foundation
 // MARK: - TTSServiceType
 
 enum TTSServiceType: String, CaseIterable {
-    case youdao = "Youdao"
-    case bing = "Bing"
+    case apple = "Apple"
     case google = "Google"
     case baidu = "Baidu"
-    case apple = "Apple"
 }
 
 // MARK: CustomLocalizedStringResourceConvertible
@@ -24,16 +22,12 @@ enum TTSServiceType: String, CaseIterable {
 extension TTSServiceType: CustomLocalizedStringResourceConvertible {
     var localizedStringResource: LocalizedStringResource {
         switch self {
-        case .youdao:
-            "setting.tts_service.options.youdao"
-        case .bing:
-            "setting.tts_service.options.bing"
+        case .apple:
+            "setting.tts_service.options.apple"
         case .google:
             "setting.tts_service.options.google"
         case .baidu:
             "setting.tts_service.options.baidu"
-        case .apple:
-            "setting.tts_service.options.apple"
         }
     }
 }

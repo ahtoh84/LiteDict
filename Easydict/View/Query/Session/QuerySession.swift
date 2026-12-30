@@ -305,8 +305,7 @@ final class QuerySession {
     private func playAudio() {
         guard model.canQueryText else { return }
         let language = model.queryFromLanguage
-        let useYoudao = config.preferYoudaoTTSForEnglishWord && model.queryText.isEnglishWord(withLanguage: language)
-        let type = useYoudao ? ServiceType.youdao : config.defaultTTSServiceType
+        let type = config.defaultTTSServiceType
         let service = results.services.last { $0.serviceType() == type }
             ?? ServiceStore.shared.service(type.rawValue, windowType: windowType)
             ?? QueryServiceFactory.shared.service(withTypeId: type.rawValue)

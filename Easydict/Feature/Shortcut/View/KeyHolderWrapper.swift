@@ -98,11 +98,9 @@ extension KeyHolderWrapper {
             ShortcutManager.shared.bindingGlobalShortcutAction(keyCombo: keyCombo, action: action)
         }
 
-        /// Restore the key combo for the given record view based on the shortcut type.
+        /// Restore the key combo display for the given record view without re-registering hotkeys.
         func restoreKeyCombo(_ recordView: RecordView) {
-            let keyCombo = getKeyCombo()
-            recordView.keyCombo = keyCombo
-            ShortcutManager.shared.bindingGlobalShortcutAction(keyCombo: keyCombo, action: action)
+            recordView.keyCombo = getKeyCombo()
         }
 
         /// Store the key combo for the shortcut type.

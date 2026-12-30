@@ -182,13 +182,6 @@ struct LanguageAndSpeechSheet: View {
                     }
                 }
 
-                Toggle(isOn: $preferYoudaoTTSForEnglishWord) {
-                    SettingRowLabel(
-                        titleKey: "setting.advance.prefer_youdao_tts_for_english_word",
-                        subtitleKey: "setting.advance.prefer_youdao_tts_for_english_word.description"
-                    )
-                }
-
                 Toggle("setting.general.voice.auto_play_word_audio", isOn: $autoPlayAudio)
 
                 Picker("setting.general.voice.english_pronunciation", selection: $pronunciation) {
@@ -211,7 +204,6 @@ struct LanguageAndSpeechSheet: View {
     @Default(.enableBetaFeature) private var enableBetaFeature
 
     @Default(.defaultTTSServiceType) private var defaultTTSServiceType
-    @Default(.preferYoudaoTTSForEnglishWord) private var preferYoudaoTTSForEnglishWord
     @Default(.autoPlayAudio) private var autoPlayAudio
     @Default(.pronunciation) private var pronunciation
 }

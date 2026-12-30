@@ -50,12 +50,16 @@ struct ScreenshotTab: View {
                     }
                     .fixedSize()
                 }
-                .onAppear(perform: refreshOptions)
+                .task(id: refreshToken) {
+                    await refreshOptions()
+                }
                 .onReceive(
                     NotificationCenter.default.publisher(for: .cliModelsDidChange)
                         .merge(with: NotificationCenter.default.publisher(for: .serviceHasUpdated))
                         .receive(on: DispatchQueue.main)
-                ) { _ in refreshOptions() }
+                ) { _ in
+                    refreshToken = UUID()
+                }
 
                 Text("setting.advance.ocr_service.description")
                     .font(.subheadline)
@@ -81,7 +85,10 @@ struct ScreenshotTab: View {
 
     // MARK: Private
 
-    @State private var options: [OCRController.OCRServiceOption] = []
+    @MainActor private static var cachedOptions: [OCRController.OCRServiceOption] = []
+
+    @State private var options: [OCRController.OCRServiceOption] = ScreenshotTab.cachedOptions
+    @State private var refreshToken = UUID()
 
     @Default(.ocrServiceID) private var ocrServiceID
     @Default(.autoQueryOCRText) private var autoQueryOCRText
@@ -93,8 +100,13 @@ struct ScreenshotTab: View {
 
     private var modelHint: String { I18nHelper.localizedString("setting.advance.ocr_service.model_required") }
 
-    private func refreshOptions() {
-        options = OCRController.ocrServiceOptions
+    private func refreshOptions() async {
+        let updated = await Task.detached(priority: .userInitiated) {
+            OCRController.ocrServiceOptions
+        }.value
+        guard !Task.isCancelled else { return }
+        Self.cachedOptions = updated
+        options = updated
         if selectedOption == nil {
             ocrServiceID = ServiceType.apple.rawValue
         }

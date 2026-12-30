@@ -52,7 +52,7 @@ final class PronunciationPlayer: NSObject, AVSpeechSynthesizerDelegate {
     func play(_ phonetic: WordPhonetic, service: QueryService?) {
         // A phonetic button belongs to a particular dictionary, even when it needs to generate its URL.
         let request = Pronunciation(text: phonetic.word, language: phonetic.language, accent: phonetic.accent)
-        start(request, audioURL: phonetic.speakURL, service: service, isPhonetic: true)
+        start(request, audioURL: phonetic.speakURL, service: service)
     }
 
     func play(
@@ -63,7 +63,7 @@ final class PronunciationPlayer: NSObject, AVSpeechSynthesizerDelegate {
         service: QueryService?
     ) {
         let request = Pronunciation(text: text, language: language, accent: accent)
-        start(request, audioURL: audioURL, service: service, isPhonetic: false)
+        start(request, audioURL: audioURL, service: service)
     }
 
     func stop() {
@@ -94,7 +94,7 @@ final class PronunciationPlayer: NSObject, AVSpeechSynthesizerDelegate {
 
     private static func resolve(
         _ request: Pronunciation, audioURL: String?,
-        service: QueryService, preferYoudao: Bool
+        service: QueryService
     ) async throws
         -> AVURLAsset {
         let source: String
@@ -112,7 +112,7 @@ final class PronunciationPlayer: NSObject, AVSpeechSynthesizerDelegate {
         try Task.checkCancellation()
         return try await WordAudioCache.asset(
             source: source, for: request,
-            serviceType: service.serviceType(), preferYoudao: preferYoudao
+            serviceType: service.serviceType()
         )
     }
 
@@ -125,19 +125,18 @@ final class PronunciationPlayer: NSObject, AVSpeechSynthesizerDelegate {
         }
     }
 
-    private func start(_ request: Pronunciation, audioURL: String?, service: QueryService?, isPhonetic: Bool) {
+    private func start(_ request: Pronunciation, audioURL: String?, service: QueryService?) {
         guard !request.text.isEmpty else { return }
         stop()
         isPlaying = true
         let defaultType = AppConfiguration.shared.defaultTTSServiceType
-        let preferYoudao = AppConfiguration.shared.preferYoudaoTTSForEnglishWord
         task = Task { [weak self] in
             let primary = service ?? QueryServiceFactory.shared.service(withTypeId: defaultType.rawValue)
             if let primary, primary.serviceType() != .apple || audioURL?.isEmpty == false {
                 do {
                     let asset = try await Self.resolve(
                         request, audioURL: audioURL,
-                        service: primary, preferYoudao: preferYoudao && !isPhonetic
+                        service: primary
                     )
                     try Task.checkCancellation()
                     self?.play(asset)
@@ -153,7 +152,7 @@ final class PronunciationPlayer: NSObject, AVSpeechSynthesizerDelegate {
                    let fallback = QueryServiceFactory.shared.service(withTypeId: defaultType.rawValue),
                    let asset = try? await Self.resolve(
                        request, audioURL: nil,
-                       service: fallback, preferYoudao: preferYoudao
+                       service: fallback
                    ) {
                     guard !Task.isCancelled else { return }
                     self?.play(asset)

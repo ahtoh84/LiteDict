@@ -22,9 +22,6 @@ struct ResultPresentation {
         self.canPlay = translation?.isEmpty == false
         self.canCopy = canPlay || result.copiedText?.isEmpty == false
         self.hasMarkdownToggle = streaming || (math && canPlay)
-        self.hasAnki = AppConfiguration.shared
-            .enableAnkiConnect && (result.dictionaryEntry != nil || row.usesDictionary)
-            && AnkiTemplateRenderer.hasNoteContent(result)
         if row.showingDictionary {
             self.body = .dictionary
             return
@@ -77,5 +74,4 @@ struct ResultPresentation {
     let canPlay: Bool
     let canCopy: Bool
     let hasMarkdownToggle: Bool
-    let hasAnki: Bool
 }
