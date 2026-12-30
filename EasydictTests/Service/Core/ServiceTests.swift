@@ -9,7 +9,6 @@
 @testable import Easydict
 import Foundation
 import Testing
-import Vapor
 
 // MARK: - ServiceTests
 
@@ -28,53 +27,13 @@ struct ServiceTests {
         try await validateServices(requiringLocalEnvironment: true)
     }
 
-    @Test("POST /translate returns only the requested AI translation", .tags(.requiresLocalEnvironment), arguments: [
-        ("The train leaves Paris and arrives in London.", nil, ["巴黎", "伦敦"]),
-        ("They have long trunks.", "We are watching elephants at the Berlin Zoo.", ["鼻"]),
-    ])
-    @MainActor
-    func builtInAITranslationOverHTTP(text: String, context: String?, expectedTerms: [String]) async throws {
-        let app = try await Application.make(.testing)
-        do {
-            let domain = UUID().uuidString
-            let defaults = try #require(UserDefaults(suiteName: domain))
-            defer { defaults.removePersistentDomain(forName: domain) }
-            let access = HTTPTranslationAccess(defaults: defaults, domain: domain, savedIDs: [])
-            access.addServices(["BuiltInAI"])
-            access.setAllowed(true, for: "BuiltInAI")
-            try routes(app, access: access)
-            let request = Request(application: app, method: .POST, url: "/translate", on: app.eventLoopGroup.next())
-            try request.content.encode(TranslationRequest(
-                text: text,
-                sourceLanguage: "en",
-                targetLanguage: "zh-Hans",
-                serviceType: "BuiltInAI",
-                queryType: .translation,
-                recordVocabulary: false,
-                context: context
-            ))
-            let response = try await app.responder.respond(to: request).get()
-            try #require(response.status == .ok)
-            let translation = try response.content.decode(TranslationResponse.self)
-            #expect(translation.sourceLanguage == "en")
-            for term in expectedTerms {
-                #expect(translation.translatedText.contains(term))
-            }
-            #expect(!translation.translatedText.contains("柏林"))
-        } catch {
-            try? await app.asyncShutdown()
-            throw error
-        }
-        try await app.asyncShutdown()
-    }
-
     // MARK: Private
 
     private func validateServices(requiringLocalEnvironment: Bool) async throws {
         let factory = QueryServiceFactory.shared
         let serviceTypes = factory.allServiceTypes.filter { serviceType in
             switch serviceType {
-            case .apple, .appleDictionary, .mDict, .ollama:
+            case .apple, .appleDictionary, .ollama:
                 return requiringLocalEnvironment
             default:
                 let apiKeyRequirement = factory.metadata(withTypeId: serviceType.rawValue)?.apiKeyRequirement
@@ -97,14 +56,8 @@ struct ServiceTests {
         func hasText(_ text: String?) -> Bool { text?.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty == false }
 
         switch serviceType {
-        case .appleDictionary, .mDict:
+        case .appleDictionary:
             #expect(hasText(result.htmlString), "Dictionary [\(serviceType.rawValue)] returned no entry")
-        case .youdao:
-            let meanings = result.dictionaryEntry?.parts?.flatMap(\.means) ?? []
-            #expect(
-                hasText(result.translatedText) || meanings.contains { hasText($0) },
-                "Service [\(serviceType.rawValue)] returned no output"
-            )
         default:
             #expect(hasText(result.translatedText), "Service [\(serviceType.rawValue)] returned no translation")
         }

@@ -497,11 +497,7 @@ extension EventMonitor {
 
     private func enabledAutoSelectText() -> Bool {
         let config = AppConfiguration.shared
-        let enabled = config.autoSelectText && !config.disabledAutoSelect
-        if !enabled {
-            logInfo("disabled autoSelectText")
-        }
-        return enabled
+        return config.autoSelectText && !config.disabledAutoSelect
     }
 
     // Nonactivating panels receive local events while another app remains frontmost.

@@ -52,7 +52,6 @@ struct ServiceItemView: View {
 
     let item: ServiceListItem
     let isSelected: Bool
-    var isHTTP = false
     let toggleEnabled: () -> ()
 
     var body: some View {
@@ -69,7 +68,7 @@ struct ServiceItemView: View {
     // MARK: Private
 
     private var toggleLabel: LocalizedStringKey {
-        isHTTP ? "setting.http.allow" : "setting.service.window_only"
+        "setting.service.window_only"
     }
 
     private func row(name: String, shortID: String) -> some View {
@@ -77,11 +76,7 @@ struct ServiceItemView: View {
         return HStack(spacing: 4) {
             HStack {
                 ServiceIcon(type: item.type, iconSize: 18, containerSize: 22)
-                if isHTTP, item.type == .customOpenAI {
-                    CustomServiceInstanceName(id: item.id, name: name, shortID: shortID)
-                } else {
-                    Text(verbatim: name).lineLimit(1)
-                }
+                Text(verbatim: name).lineLimit(1)
             }
             .layoutPriority(1)
 

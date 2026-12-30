@@ -107,7 +107,7 @@ struct ScreenshotTab: View {
         guard !Task.isCancelled else { return }
         Self.cachedOptions = updated
         options = updated
-        if selectedOption == nil {
+        if !updated.contains(where: { $0.id == ocrServiceID }) {
             ocrServiceID = ServiceType.apple.rawValue
         }
     }

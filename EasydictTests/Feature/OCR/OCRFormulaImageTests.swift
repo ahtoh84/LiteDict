@@ -29,7 +29,6 @@ struct OCRFormulaImageTests {
         #expect(OpenAIService().supportsOCR())
         #expect(DeepSeekService().supportsOCR())
         #expect(!DoubaoService().supportsOCR())
-        #expect(!BuiltInAIService().supportsOCR())
         #expect(!TokenHubService().supportsOCR())
         #expect(ClaudeService().supportsOCR())
         #expect(CustomOpenAIService().supportsOCR())

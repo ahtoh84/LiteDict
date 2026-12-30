@@ -13,22 +13,6 @@ import Foundation
 // MARK: - OllamaService
 
 class OllamaService: BaseOpenAIService {
-    // MARK: Lifecycle
-
-    required init() {
-        super.init()
-
-        Task {
-            do {
-                let models = try await localModels()
-                self.ollamaModels = models.models.map(\.name)
-                logInfo("ollama models: \(ollamaModels)")
-            } catch {
-                logError("Fetch Ollama models failed: \(error.localizedDescription)")
-            }
-        }
-    }
-
     // MARK: Public
 
     public override func name() -> String {
@@ -46,11 +30,18 @@ class OllamaService: BaseOpenAIService {
     }
 
     override var defaultModels: [String] {
-        ollamaModels
+        Self.cachedModels ?? ollamaModels
     }
 
     override var observeKeys: [Defaults.Key<String>] {
         [supportedModelsKey]
+    }
+
+    override func restoreConfiguration(_ info: QueryServiceConfiguration?, windowType: QueryWindowType) {
+        super.restoreConfiguration(info, windowType: windowType)
+        if enabled {
+            refreshLocalModelsIfNeeded()
+        }
     }
 
     override func apiKeyRequirement() -> ServiceAPIKeyRequirement {
@@ -58,17 +49,45 @@ class OllamaService: BaseOpenAIService {
     }
 
     override func configurationListItems() -> Any {
-        StreamSettings(service: self, credentials: .endpoint)
+        refreshLocalModelsIfNeeded()
+        return StreamSettings(service: self, credentials: .endpoint)
     }
 
     override func fetchRemoteModelIDs() async throws -> [String] {
         let models = try await localModels()
-        return normalizedRemoteModelIDs(models.models.map(\.name))
+        let names = normalizedRemoteModelIDs(models.models.map(\.name))
+        Self.cachedModels = names.isEmpty ? nil : names
+        if !names.isEmpty {
+            ollamaModels = names
+        }
+        return names
     }
 
     // MARK: Private
 
+    private static var cachedModels: [String]?
+    private static var didAttemptInitialProbe = false
+
     private var ollamaModels = [""]
+
+    private func refreshLocalModelsIfNeeded() {
+        guard Self.cachedModels == nil, !Self.didAttemptInitialProbe else { return }
+        Self.didAttemptInitialProbe = true
+        Task { [weak self] in
+            guard let self else { return }
+            do {
+                let models = try await localModels()
+                let names = models.models.map(\.name).filter { !$0.isEmpty }
+                if !names.isEmpty {
+                    Self.cachedModels = names
+                    ollamaModels = names
+                }
+                logInfo("ollama models: \(names)")
+            } catch {
+                logInfo("Ollama local server not reachable: \(error.localizedDescription)")
+            }
+        }
+    }
 
     /// Get Ollama modles https://github.com/ollama/ollama/blob/main/docs/api.md#list-local-models
     private func localModels() async throws -> OllamaModels {
