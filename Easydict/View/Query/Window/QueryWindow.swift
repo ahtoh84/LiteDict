@@ -7,6 +7,10 @@
 //
 
 import AppKit
+import Combine
+import Defaults
+
+// MARK: - QueryWindow
 
 /// Main windows activate Easydict. The two floating panels can receive keyboard input without
 /// taking the source application's place in the macOS window cycle.
@@ -37,12 +41,22 @@ final class QueryWindow: NSPanel, NSWindowDelegate {
         titlebarAppearsTransparent = true
         titleVisibility = .hidden
         delegate = self
+        isOpaque = false
+        hasShadow = true
         backgroundColor = NSColor(name: nil) { appearance in
             QueryColors.palette(for: appearance).window
         }
         titleBar.pinButton.isHidden = type == .main
         titleBar.menuActionBlock = { [weak controller] action in controller?.receiveTitlebarAction(action) }
+        installGlassBackground()
         installTitleBar()
+        observeGlassPreferences()
+    }
+
+    deinit {
+        if let accessibilityObserver {
+            NSWorkspace.shared.notificationCenter.removeObserver(accessibilityObserver)
+        }
     }
 
     // MARK: Internal
@@ -100,17 +114,64 @@ final class QueryWindow: NSPanel, NSWindowDelegate {
     // MARK: Private
 
     private var discardTask: Task<(), Never>?
+    private var glassBackgroundView: NSView?
+    private var accessibilityObserver: NSObjectProtocol?
+    private var opacitySubscription: AnyCancellable?
+    private var appearanceObservation: NSKeyValueObservation?
+
+    private func installGlassBackground() {
+        guard #available(macOS 26.0, *),
+              let themeFrame = contentView?.superview
+        else { return }
+        let glass = NSGlassEffectView(frame: themeFrame.bounds)
+        glass.cornerRadius = 16
+        glass.autoresizingMask = [.width, .height]
+        glass.wantsLayer = true
+        glass.layer?.zPosition = -1000
+        QueryColors.applyGlassStyle(to: glass, appearance: effectiveAppearance)
+        glass.isHidden = NSWorkspace.shared.accessibilityDisplayShouldReduceTransparency
+        themeFrame.addSubview(glass, positioned: .below, relativeTo: nil)
+        glassBackgroundView = glass
+    }
+
+    private func observeGlassPreferences() {
+        accessibilityObserver = NSWorkspace.shared.notificationCenter.addObserver(
+            forName: NSWorkspace.accessibilityDisplayOptionsDidChangeNotification,
+            object: nil,
+            queue: .main
+        ) { [weak self] _ in
+            Task { @MainActor [weak self] in
+                self?.refreshGlassAppearance()
+            }
+        }
+        opacitySubscription = Defaults.publisher(.windowGlassOpacity, options: [])
+            .receive(on: DispatchQueue.main)
+            .sink { [weak self] _ in
+                self?.refreshGlassAppearance()
+            }
+        appearanceObservation = observe(\.effectiveAppearance, options: []) { [weak self] _, _ in
+            Task { @MainActor [weak self] in
+                self?.refreshGlassAppearance()
+            }
+        }
+    }
+
+    private func refreshGlassAppearance() {
+        let reduce = NSWorkspace.shared.accessibilityDisplayShouldReduceTransparency
+        if #available(macOS 26.0, *), let glass = glassBackgroundView as? NSGlassEffectView {
+            glass.isHidden = reduce
+            QueryColors.applyGlassStyle(to: glass, appearance: effectiveAppearance)
+        }
+        controller.table.refreshAppearanceColors()
+        invalidateShadow()
+    }
 
     private func installTitleBar() {
-        // AppKit has changed the title container's index. It is the last sibling of the content view.
-        guard let host = contentView?.superview?.subviews.last, host !== contentView else { return }
-        titleBar.translatesAutoresizingMaskIntoConstraints = false
-        host.addSubview(titleBar)
-        NSLayoutConstraint.activate([
-            titleBar.leadingAnchor.constraint(equalTo: host.leadingAnchor),
-            titleBar.trailingAnchor.constraint(equalTo: host.trailingAnchor),
-            titleBar.topAnchor.constraint(equalTo: host.topAnchor),
-            titleBar.bottomAnchor.constraint(equalTo: host.bottomAnchor),
-        ])
+        guard let themeFrame = contentView?.superview else { return }
+        titleBar.frame = themeFrame.bounds
+        titleBar.autoresizingMask = [.width, .height]
+        titleBar.wantsLayer = true
+        titleBar.layer?.zPosition = 1000
+        themeFrame.addSubview(titleBar, positioned: .above, relativeTo: nil)
     }
 }

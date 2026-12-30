@@ -16,7 +16,7 @@ final class PopButtonWindow: NSPanel {
 
     init(onQuery: @escaping () -> ()) {
         self.onQuery = onQuery
-        let frame = NSRect(x: 0, y: 0, width: 23, height: 23)
+        let frame = NSRect(x: 0, y: 0, width: 26, height: 26)
         super.init(
             contentRect: frame,
             styleMask: [.borderless, .nonactivatingPanel],
@@ -25,19 +25,37 @@ final class PopButtonWindow: NSPanel {
         )
         hidesOnDeactivate = false
         isReleasedWhenClosed = false
+        isOpaque = false
+        hasShadow = true
         backgroundColor = .clear
 
-        let button = NSButton(frame: frame)
+        let button = NSButton(frame: frame.insetBy(dx: 4, dy: 4))
         button.image = NSImage(named: "blue-white-icon")
         button.imagePosition = .imageOnly
         button.imageScaling = .scaleProportionallyDown
         button.isBordered = false
         button.wantsLayer = true
-        button.layer?.cornerRadius = 5
+        button.layer?.cornerRadius = 9
         button.layer?.masksToBounds = true
+        button.autoresizingMask = [.width, .height]
         button.target = self
         button.action = #selector(queryOnClick)
-        contentView = button
+        if #available(macOS 26.0, *) {
+            let glass = NSGlassEffectView(frame: frame)
+            glass.style = .regular
+            glass.cornerRadius = 13
+            if #available(macOS 27.0, *) {
+                glass.effectIsInteractive = true
+            }
+            let wrapper = NSView(frame: frame)
+            wrapper.addSubview(button)
+            glass.contentView = wrapper
+            contentView = glass
+        } else {
+            button.frame = frame
+            button.layer?.cornerRadius = 5
+            contentView = button
+        }
 
         // Track hover even while the source app is frontmost. Clicks use native button tracking.
         button.addTrackingArea(NSTrackingArea(

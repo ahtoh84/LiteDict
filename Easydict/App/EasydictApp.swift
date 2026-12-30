@@ -139,7 +139,6 @@ struct EasydictApp: App {
 
     @MainActor
     private static func performPostLaunchTasks() {
-        _ = AppUpdater.shared
         StreamSubscriptions.shared.reload()
         _ = httpCLIObservation // Initial emission also configures window services.
         _ = configurationObserver

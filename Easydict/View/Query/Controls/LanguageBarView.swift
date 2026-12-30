@@ -17,7 +17,8 @@ final class LanguageBarView: NSView {
     override init(frame frameRect: NSRect) {
         super.init(frame: frameRect)
         wantsLayer = true
-        layer?.cornerRadius = 8
+        layer?.cornerRadius = 12
+        layer?.borderWidth = 0.5
         target.isTarget = true
         addSubview(source)
         addSubview(target)
@@ -76,7 +77,8 @@ final class LanguageBarView: NSView {
     private let target = LanguageSelector(frame: .zero)
 
     private func updateColors() {
-        layer?.backgroundColor = queryColors.header.cgColor
+        layer?.backgroundColor = queryColors.languageBar.cgColor
+        layer?.borderColor = queryColors.cardBorder.cgColor
         swap.contentTintColor = queryColors.tint
     }
 

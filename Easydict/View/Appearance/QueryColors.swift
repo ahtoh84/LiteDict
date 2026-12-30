@@ -7,6 +7,7 @@
 //
 
 import AppKit
+import Defaults
 
 // MARK: - QueryColors
 
@@ -14,38 +15,113 @@ import AppKit
 struct QueryColors {
     // MARK: Lifecycle
 
-    private init(isDark: Bool) {
+    private init(isDark: Bool, reduceTransparency: Bool, opacity: Double) {
         self.isDark = isDark
-        let textHex = isDark ? "#E0E0E0" : "#262626"
-        let resultHex = isDark ? "#303132" : "#F6F6F6"
+        let textHex = isDark ? "#ECECEE" : "#1D1D1F"
+        let resultHex = isDark ? "#2C2C2E" : "#F5F5F7"
         self.textHex = textHex
         self.resultHex = resultHex
         self.text = .color(withHexString: textHex)
-        self.result = .color(withHexString: resultHex)
-        self.window = .color(withHexString: isDark ? "#232325" : "#FFFFFF")
-        self.input = .color(withHexString: isDark ? resultHex : "#F4F4F4")
-        self.header = .color(withHexString: isDark ? "#2C2D2E" : "#F1F1F1")
+        if reduceTransparency {
+            self.result = .color(withHexString: resultHex)
+            self.window = .color(withHexString: isDark ? "#1E1E20" : "#FFFFFF")
+            self.input = .color(withHexString: isDark ? resultHex : "#F2F2F7")
+            self.header = .color(withHexString: isDark ? "#252527" : "#EBEBF0")
+            self.languageBar = header
+            self.cardBorder = isDark
+                ? NSColor.white.withAlphaComponent(0.12)
+                : NSColor.black.withAlphaComponent(0.08)
+            self.separator = isDark
+                ? NSColor.white.withAlphaComponent(0.08)
+                : NSColor.black.withAlphaComponent(0.06)
+        } else {
+            let ratio = Self.normalizedOpacity(opacity)
+            self.result = isDark
+                ? NSColor.white.withAlphaComponent(0.04 + 0.16 * ratio)
+                : NSColor.white.withAlphaComponent(0.28 + 0.64 * ratio)
+            self.window = .clear
+            self.input = isDark
+                ? NSColor.white.withAlphaComponent(0.06 + 0.18 * ratio)
+                : NSColor.white.withAlphaComponent(0.34 + 0.62 * ratio)
+            self.header = .clear
+            self.languageBar = isDark
+                ? NSColor.white.withAlphaComponent(0.04 + 0.12 * ratio)
+                : NSColor.white.withAlphaComponent(0.22 + 0.60 * ratio)
+            self.cardBorder = isDark
+                ? NSColor.white.withAlphaComponent(0.12 + 0.06 * ratio)
+                : NSColor.black.withAlphaComponent(0.06 + 0.04 * ratio)
+            self.separator = isDark
+                ? NSColor.white.withAlphaComponent(0.08 + 0.04 * ratio)
+                : NSColor.black.withAlphaComponent(0.06 + 0.03 * ratio)
+        }
         self.tint = isDark ? .white : .black
     }
 
     // MARK: Internal
 
-    static let light = QueryColors(isDark: false)
-    static let dark = QueryColors(isDark: true)
+    static let minGlassOpacity: Double = 0.20
+    static let maxGlassOpacity: Double = 1.00
+    static let defaultGlassOpacity: Double = 0.70
     static let link = NSColor.color(withHexString: "#007AFF")
+
+    static var light: QueryColors {
+        QueryColors(isDark: false, reduceTransparency: false, opacity: Defaults[.windowGlassOpacity])
+    }
+
+    static var dark: QueryColors {
+        QueryColors(isDark: true, reduceTransparency: false, opacity: Defaults[.windowGlassOpacity])
+    }
 
     let isDark: Bool
     let window: NSColor
     let input: NSColor
     let header: NSColor
+    let languageBar: NSColor
     let tint: NSColor
     let text: NSColor
     let result: NSColor
+    let cardBorder: NSColor
+    let separator: NSColor
     let textHex: String
     let resultHex: String
 
+    static func normalizedOpacity(_ value: Double = Defaults[.windowGlassOpacity]) -> CGFloat {
+        let clamped = min(max(value, minGlassOpacity), maxGlassOpacity)
+        return CGFloat((clamped - minGlassOpacity) / (maxGlassOpacity - minGlassOpacity))
+    }
+
     static func palette(for appearance: NSAppearance) -> QueryColors {
-        appearance.bestMatch(from: [.darkAqua, .aqua]) == .darkAqua ? .dark : .light
+        let isDark = appearance.bestMatch(from: [.darkAqua, .aqua]) == .darkAqua
+        let reduce = NSWorkspace.shared.accessibilityDisplayShouldReduceTransparency
+        let opacity = Defaults[.windowGlassOpacity]
+        if #available(macOS 26.0, *), !reduce {
+            return QueryColors(isDark: isDark, reduceTransparency: false, opacity: opacity)
+        }
+        return QueryColors(isDark: isDark, reduceTransparency: true, opacity: opacity)
+    }
+
+    @available(macOS 26.0, *)
+    static func applyGlassStyle(
+        to glass: NSGlassEffectView,
+        appearance: NSAppearance,
+        opacity: Double = Defaults[.windowGlassOpacity]
+    ) {
+        let isDark = appearance.bestMatch(from: [.darkAqua, .aqua]) == .darkAqua
+        let ratio = normalizedOpacity(opacity)
+        if ratio < 0.25 {
+            glass.style = .clear
+            glass.tintColor = nil
+        } else {
+            glass.style = .regular
+            let tintStrength = (ratio - 0.25) / 0.75
+            if tintStrength <= 0.02 {
+                glass.tintColor = nil
+            } else {
+                glass.tintColor = isDark
+                    ? NSColor(white: 0.11, alpha: 0.68 * tintStrength)
+                    : NSColor(white: 1.0, alpha: 0.56 * tintStrength)
+            }
+        }
     }
 }
 

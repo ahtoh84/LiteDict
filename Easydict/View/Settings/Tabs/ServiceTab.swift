@@ -27,8 +27,8 @@ struct ServiceTab: View {
                     ServiceScopePicker(
                         scope: scope, windowTypes: visibleWindowTypes, hasHTTP: server.listener != nil
                     )
-                    .padding(.horizontal, 40)
-                    .padding(.vertical)
+                    .padding(.horizontal, 20)
+                    .padding(.vertical, 12)
 
                     Divider()
                 }
@@ -106,8 +106,7 @@ struct ServiceTab: View {
                 .id(listener.address)
             }
         }
-        .padding(.leading, 40)
-        .padding(.trailing, 20)
+        .padding(.horizontal, 20)
     }
 }
 
@@ -131,6 +130,8 @@ private struct WindowServicePane: View {
     // MARK: Private
 
     @EnvironmentObject private var viewModel: ServiceTabViewModel
+
+    @Default(.windowGlassOpacity) private var windowGlassOpacity
 
     private var serviceSelection: Set<ServiceTabSelection> {
         viewModel.selectedItems.filter {
@@ -162,9 +163,11 @@ private struct WindowServicePane: View {
                     ServiceItems()
                 }
                 .listStyle(.plain)
+                .scrollContentBackground(.hidden)
                 .scrollIndicators(.never)
             }
-            .borderedCard()
+            .background(.regularMaterial.opacity(0.35 + 0.60 * QueryColors.normalizedOpacity(windowGlassOpacity)))
+            .borderedCard(cornerRadius: 12)
 
             ServiceListControls(
                 canRemove: viewModel.canRemoveSelectedServices,
@@ -204,11 +207,11 @@ private struct ServiceColumns<Sidebar: View, Detail: View>: View {
     @ViewBuilder let detail: Detail
 
     var body: some View {
-        HStack(alignment: .top, spacing: 16) {
+        HStack(alignment: .top, spacing: 14) {
             VStack(spacing: 12) { sidebar }
-                .frame(width: 272)
+                .frame(width: 216)
                 .frame(maxHeight: .infinity)
-                .padding(.vertical, 20)
+                .padding(.vertical, 16)
 
             detail
                 .frame(maxWidth: .infinity, maxHeight: .infinity)

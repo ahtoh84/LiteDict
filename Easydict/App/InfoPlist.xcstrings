@@ -8,85 +8,85 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Easydict"
+            "value" : "LiteDict"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Easydict"
+            "value" : "LiteDict"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Easydict"
+            "value" : "LiteDict"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Easydict"
+            "value" : "LiteDict"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Easydict"
+            "value" : "LiteDict"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Easydict"
+            "value" : "LiteDict"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Easydict"
+            "value" : "LiteDict"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Easydict"
+            "value" : "LiteDict"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Easydict"
+            "value" : "LiteDict"
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Easydict"
+            "value" : "LiteDict"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Easydict"
+            "value" : "LiteDict"
           }
         },
         "ur" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Easydict"
+            "value" : "LiteDict"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Easydict"
+            "value" : "LiteDict"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Easydict"
+            "value" : "LiteDict"
           }
         }
       }
@@ -98,85 +98,85 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Easydict"
+            "value" : "LiteDict"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Easydict"
+            "value" : "LiteDict"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Easydict"
+            "value" : "LiteDict"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Easydict"
+            "value" : "LiteDict"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Easydict"
+            "value" : "LiteDict"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Easydict"
+            "value" : "LiteDict"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Easydict"
+            "value" : "LiteDict"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Easydict"
+            "value" : "LiteDict"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Easydict"
+            "value" : "LiteDict"
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Easydict"
+            "value" : "LiteDict"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Easydict"
+            "value" : "LiteDict"
           }
         },
         "ur" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Easydict"
+            "value" : "LiteDict"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Easydict"
+            "value" : "LiteDict"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Easydict"
+            "value" : "LiteDict"
           }
         }
       }
@@ -278,85 +278,85 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Copyright © 2023-2026 tisfeng. Alle Rechte vorbehalten."
+            "value" : "Based on Easydict (GPLv3) · Copyright © 2023-2026 tisfeng · Modified by ahtoh84"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Copyright © 2023-2026 tisfeng. All rights reserved."
+            "value" : "Based on Easydict (GPLv3) · Copyright © 2023-2026 tisfeng · Modified by ahtoh84"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Copyright © 2023-2026 tisfeng. Todos los derechos reservados."
+            "value" : "Based on Easydict (GPLv3) · Copyright © 2023-2026 tisfeng · Modified by ahtoh84"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Copyright © 2023-2026 tisfeng. Tous droits réservés."
+            "value" : "Based on Easydict (GPLv3) · Copyright © 2023-2026 tisfeng · Modified by ahtoh84"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Copyright © 2023-2026 tisfeng. Tutti i diritti riservati."
+            "value" : "Based on Easydict (GPLv3) · Copyright © 2023-2026 tisfeng · Modified by ahtoh84"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Copyright © 2023-2026 tisfeng. All rights reserved."
+            "value" : "Based on Easydict (GPLv3) · Copyright © 2023-2026 tisfeng · Modified by ahtoh84"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Copyright © 2023-2026 tisfeng. 모든 권리 보유."
+            "value" : "Based on Easydict (GPLv3) · Copyright © 2023-2026 tisfeng · Modified by ahtoh84"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Copyright © 2023-2026 tisfeng. Todos os direitos reservados."
+            "value" : "Based on Easydict (GPLv3) · Copyright © 2023-2026 tisfeng · Modified by ahtoh84"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Copyright © 2023-2026 tisfeng. Все права защищены."
+            "value" : "Based on Easydict (GPLv3) · Copyright © 2023-2026 tisfeng · Modified by ahtoh84"
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Autorské práva © 2023-2026 tisfeng. Všetky práva vyhradené."
+            "value" : "Based on Easydict (GPLv3) · Copyright © 2023-2026 tisfeng · Modified by ahtoh84"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Copyright © 2023-2026 tisfeng. Tüm hakları saklıdır."
+            "value" : "Based on Easydict (GPLv3) · Copyright © 2023-2026 tisfeng · Modified by ahtoh84"
           }
         },
         "ur" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Copyright © 2023-2026 tisfeng. جملہ حقوق محفوظ ہیں۔"
+            "value" : "Based on Easydict (GPLv3) · Copyright © 2023-2026 tisfeng · Modified by ahtoh84"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Copyright © 2023-2026 tisfeng. 保留一切权利。"
+            "value" : "基于 Easydict (GPLv3) · Copyright © 2023-2026 tisfeng · Modified by ahtoh84"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Copyright © 2023-2026 tisfeng. 保留一切權利。"
+            "value" : "基於 Easydict (GPLv3) · Copyright © 2023-2026 tisfeng · Modified by ahtoh84"
           }
         }
       }

@@ -161,7 +161,6 @@ struct HTTPRequestSection: View {
                     copyLabel("setting.http.examples", for: .example)
                 }
                 .fixedSize()
-                Link("setting.http.guide", destination: guideURL)
             }
         } footer: {
             if !access.allowedServiceIDs.contains(id) {
@@ -182,13 +181,7 @@ struct HTTPRequestSection: View {
     }
 
     @ObservedObject private var access = HTTPTranslationAccess.shared
-    @Environment(\.locale) private var locale
     @State private var copied: (target: CopyTarget, id: UUID)?
-
-    private var guideURL: URL {
-        let language = locale.language.languageCode?.identifier == "zh" ? "zh" : "en"
-        return AppConstants.repoURL.appending(path: "blob/dev/docs/user-docs/\(language)/GUIDE.md")
-    }
 
     private func copyLabel(_ title: LocalizedStringKey, for target: CopyTarget) -> some View {
         let didCopy = copied?.target == target

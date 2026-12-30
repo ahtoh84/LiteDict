@@ -19,13 +19,14 @@ struct BorderedCardModifier: ViewModifier {
     let lineWidth: CGFloat
 
     func body(content: Content) -> some View {
+        let shape = RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
         content
-            .clipShape(RoundedRectangle(cornerRadius: cornerRadius))
+            .clipShape(shape)
             .overlay {
-                RoundedRectangle(cornerRadius: cornerRadius)
+                shape
                     .stroke(strokeColor, lineWidth: lineWidth)
             }
-            .shadow(color: Color.black.opacity(0.08), radius: 2, x: 0, y: 1)
+            .shadow(color: Color.black.opacity(0.05), radius: 2, x: 0, y: 1)
     }
 }
 
@@ -33,18 +34,18 @@ extension View {
     /// Applies a bordered card style with rounded corners, border, and subtle shadow.
     ///
     /// - Parameters:
-    ///   - cornerRadius: The corner radius for the card. Default is 8.
+    ///   - cornerRadius: The corner radius for the card. Default is 12.
     ///   - strokeColor: The color of the border. Default is separator color.
     ///   - lineWidth: The width of the border. Default is 0.5.
     ///
     /// Example:
     /// ```swift
     /// Text("Hello, World!")
-    ///     .borderedCard(cornerRadius: 8, strokeColor: .gray, lineWidth: 1)
+    ///     .borderedCard(cornerRadius: 12, strokeColor: .gray, lineWidth: 1)
     /// ```
     /// - Returns: A view with bordered card styling applied.
     func borderedCard(
-        cornerRadius: CGFloat = 8,
+        cornerRadius: CGFloat = 12,
         strokeColor: Color = .init(nsColor: .separatorColor),
         lineWidth: CGFloat = 0.5
     )

@@ -20,12 +20,12 @@ final class QueryTable: NSScrollView, NSTableViewDataSource, NSTableViewDelegate
         super.init(frame: frame)
         input.windowType = windowType
         wantsLayer = true
-        layer?.cornerRadius = 8
-        layer?.masksToBounds = true
+        drawsBackground = false
+        contentView.drawsBackground = false
         hasVerticalScroller = true
         verticalScroller?.controlSize = .small
         automaticallyAdjustsContentInsets = false
-        contentInsets = NSEdgeInsets(top: 0, left: 0, bottom: 6.5, right: 0)
+        contentInsets = NSEdgeInsets(top: 0, left: 0, bottom: 8, right: 0)
         table.frame = bounds
         table.wantsLayer = true
         table.layer?.drawsAsynchronously = true
@@ -39,7 +39,7 @@ final class QueryTable: NSScrollView, NSTableViewDataSource, NSTableViewDelegate
         table.rowHeight = 40
         table.columnAutoresizingStyle = .uniformColumnAutoresizingStyle
         table.headerView = nil
-        table.intercellSpacing = CGSize(width: 20, height: 7)
+        table.intercellSpacing = CGSize(width: 20, height: 8)
         table.gridColor = .clear
         documentView = table
         table.sizeLastColumnToFit()
@@ -62,6 +62,15 @@ final class QueryTable: NSScrollView, NSTableViewDataSource, NSTableViewDelegate
     override func viewDidChangeEffectiveAppearance() {
         super.viewDidChangeEffectiveAppearance()
         updateBackground()
+    }
+
+    func refreshAppearanceColors() {
+        updateBackground()
+        input.viewDidChangeEffectiveAppearance()
+        language.viewDidChangeEffectiveAppearance()
+        for card in cards.values {
+            card.viewDidChangeEffectiveAppearance()
+        }
     }
 
     func reload(_ rows: [ResultRowState], model: QueryModel) {
@@ -207,7 +216,10 @@ final class QueryTable: NSScrollView, NSTableViewDataSource, NSTableViewDelegate
     }
 
     private func updateBackground() {
-        backgroundColor = queryColors.window
-        table.backgroundColor = backgroundColor
+        let color = queryColors.window
+        drawsBackground = color != .clear
+        contentView.drawsBackground = color != .clear
+        backgroundColor = color
+        table.backgroundColor = color
     }
 }

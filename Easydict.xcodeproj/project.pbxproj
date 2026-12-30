@@ -241,7 +241,6 @@
 		03D0F0112F00000100ABCDEF /* QueryService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03D0F0012F00000100ABCDEF /* QueryService.swift */; };
 		03D0F0122F00000100ABCDEF /* BaiduService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03D0F0022F00000100ABCDEF /* BaiduService.swift */; };
 		03D0F0132F00000200ABCDEF /* QueryResult.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03D0F0032F00000200ABCDEF /* QueryResult.swift */; };
-		03D1C8782952B1CD00F2C7BD /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 03D1C8772952B1CD00F2C7BD /* GoogleService-Info.plist */; };
 		03D486502E3F2021009313B3 /* Regex+List.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03D4864F2E3F2021009313B3 /* Regex+List.swift */; };
 		03D486532E3F2190009313B3 /* ListRegexTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03D486522E3F2190009313B3 /* ListRegexTests.swift */; };
 		03D5C4C82D9D1EE70054D0D4 /* TextAnalysis.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03D5C4C72D9D1EE70054D0D4 /* TextAnalysis.swift */; };
@@ -350,6 +349,7 @@
 		3B9EC7A175064C0781A555DE /* QueryRecordCSV.swift in Sources */ = {isa = PBXBuildFile; fileRef = 190107BFC91443E29E081A3A /* QueryRecordCSV.swift */; };
 		409E3B65BD11B193BE9B5419 /* QueryTable.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9742B9D01907FEBBC039BF6F /* QueryTable.swift */; };
 		40F5D52C2D65B1B900EDB997 /* DeepSeekService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 40F5D52B2D65B1B300EDB997 /* DeepSeekService.swift */; };
+		0C0DE6000000000000000003 /* OpenCodeGoService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C0DE6000000000000000002 /* OpenCodeGoService.swift */; };
 		431E42893F82A23463847BE0 /* WindowPosition.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4D41F8CF9BB732082C5C70C1 /* WindowPosition.swift */; };
 		43D9DD6610A34B56B85C8813 /* GitHubCopilot-LICENSE.txt in Resources */ = {isa = PBXBuildFile; fileRef = 43D9DD6610A34B56B85C8814 /* GitHubCopilot-LICENSE.txt */; };
 		4445731748904BD6ADDB5553 /* AppTriggerStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 24111434C25E495288F5417A /* AppTriggerStore.swift */; };
@@ -374,7 +374,6 @@
 		5A1787ADE35AE823727E6229 /* AppleDictionary.swift in Sources */ = {isa = PBXBuildFile; fileRef = D046A347D67177F884568E05 /* AppleDictionary.swift */; };
 		5BDF3C57BE1E64234AC15ED3 /* QueryWindowManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 86A7743BA1131DE86697180B /* QueryWindowManager.swift */; };
 		5C4C55F15454C788905AE257 /* CLIService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 36B25D90B3935C9BAC352DE9 /* CLIService.swift */; };
-		5C5B3D6F80CB486E9D615E07 /* Sentry in Frameworks */ = {isa = PBXBuildFile; productRef = 8FA77A6C61B54C27803F5D7D /* Sentry */; };
 		5D5962A45F622E3E750E2C4C /* SelectionTrigger.swift in Sources */ = {isa = PBXBuildFile; fileRef = AAD3311FC6324D51AF9C5CD0 /* SelectionTrigger.swift */; };
 		5DA8E7A2234D4AFDBC264218 /* MDictManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 26FFFD863EBF442CB4FCE765 /* MDictManager.swift */; };
 		5DE0149F7D8C497EB4FF65EB /* AnkiPreviewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64451A4BFB5A4CAA8BB060E5 /* AnkiPreviewView.swift */; };
@@ -409,7 +408,6 @@
 		8049F36C2F0376B000DD454F /* NSImage+RoundedCorner.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8049F3672F0376B000DD454F /* NSImage+RoundedCorner.swift */; };
 		8433A86D81BA6D5FF8718CC4 /* AnkiTemplateRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = E8D9128F82A308F32BC8EC1D /* AnkiTemplateRenderer.swift */; };
 		85C0BA4858934FF194D324E5 /* MenuBarSettingsSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0FE87CECEE784A9FAFCA1BFC /* MenuBarSettingsSheet.swift */; };
-		860409132DDD5F090095781D /* FirebaseAnalytics in Frameworks */ = {isa = PBXBuildFile; productRef = 860409122DDD5F090095781D /* FirebaseAnalytics */; };
 		8690C51A141D8E9B5ADF4E72 /* OCRTranslationProgress.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BC5FCD7944400085F6DEA41 /* OCRTranslationProgress.swift */; };
 		8A70972CD8F583A8588580B4 /* QueryViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = E05FAFCFD7224EB9B76327BE /* QueryViewController.swift */; };
 		8AA90A4C6FFF7AECAEE4397E /* LanguageBarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7F2D66EED3ACBDCEB642F448 /* LanguageBarView.swift */; };
@@ -872,7 +870,6 @@
 		03D0F0012F00000100ABCDEF /* QueryService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QueryService.swift; sourceTree = "<group>"; };
 		03D0F0022F00000100ABCDEF /* BaiduService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BaiduService.swift; sourceTree = "<group>"; };
 		03D0F0032F00000200ABCDEF /* QueryResult.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QueryResult.swift; sourceTree = "<group>"; };
-		03D1C8772952B1CD00F2C7BD /* GoogleService-Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
 		03D4864F2E3F2021009313B3 /* Regex+List.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Regex+List.swift"; sourceTree = "<group>"; };
 		03D486522E3F2190009313B3 /* ListRegexTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ListRegexTests.swift; sourceTree = "<group>"; };
 		03D5C4C72D9D1EE70054D0D4 /* TextAnalysis.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextAnalysis.swift; sourceTree = "<group>"; };
@@ -981,6 +978,7 @@
 		3E9448196CAA4B98A453AA5C /* QueryServiceFactory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QueryServiceFactory.swift; sourceTree = "<group>"; };
 		40266C7A058AFBB9A34D0FA4 /* QueryActionButtons.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QueryActionButtons.swift; sourceTree = "<group>"; };
 		40F5D52B2D65B1B300EDB997 /* DeepSeekService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeepSeekService.swift; sourceTree = "<group>"; };
+		0C0DE6000000000000000002 /* OpenCodeGoService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OpenCodeGoService.swift; sourceTree = "<group>"; };
 		416B3D3DC9164AB48ABDE7A4 /* TestSuites.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TestSuites.swift; sourceTree = "<group>"; };
 		41A2F668F52C4618839B2C17 /* ocr-en-formula.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "ocr-en-formula.png"; sourceTree = "<group>"; };
 		43D9DD6610A34B56B85C8814 /* GitHubCopilot-LICENSE.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "GitHubCopilot-LICENSE.txt"; sourceTree = "<group>"; };
@@ -1260,8 +1258,6 @@
 				038030972B4106800009230C /* CocoaLumberjackSwift in Frameworks */,
 				038EA1AA2B41169C008A6DD1 /* ZipArchive in Frameworks */,
 				03E534BC2CE0D38C00B37264 /* AcknowList in Frameworks */,
-				860409132DDD5F090095781D /* FirebaseAnalytics in Frameworks */,
-				5C5B3D6F80CB486E9D615E07 /* Sentry in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1587,7 +1583,6 @@
 				03CC6C092B21B0DC0049ED29 /* Info-debug.plist */,
 				03B0221E29231FA6001C7E63 /* Easydict.entitlements */,
 				27B791A02AEC3A5C006E07C6 /* Easydict-debug.entitlements */,
-				03D1C8772952B1CD00F2C7BD /* GoogleService-Info.plist */,
 				030D612D2CD9BBC3000DF298 /* Package.resolved */,
 			);
 			path = App;
@@ -2225,6 +2220,14 @@
 			path = DeepSeek;
 			sourceTree = "<group>";
 		};
+		0C0DE6000000000000000001 /* OpenCodeGo */ = {
+			isa = PBXGroup;
+			children = (
+				0C0DE6000000000000000002 /* OpenCodeGoService.swift */,
+			);
+			path = OpenCodeGo;
+			sourceTree = "<group>";
+		};
 		41C7EB9120184ABB9C59BB59 /* Streaming */ = {
 			isa = PBXGroup;
 			children = (
@@ -2285,6 +2288,7 @@
 				033C6DC92ED9E2E500AC39FC /* NiuTrans */,
 				03792EA02C3830E60074A145 /* Ollama */,
 				03779F0D2BB256A7008D3C42 /* OpenAI */,
+				0C0DE6000000000000000001 /* OpenCodeGo */,
 				A74B55A1C000000000000003 /* Qianfan */,
 				A0A000010000000000000003 /* TokenHub */,
 				C43B566A2C693F4000EF26FD /* Volcano */,
@@ -3243,8 +3247,6 @@
 				D10A57012026121000000011 /* MacToast */,
 				03E534BB2CE0D38C00B37264 /* AcknowList */,
 				0354E91F2D3601500050E5BE /* AsyncAlgorithms */,
-				8FA77A6C61B54C27803F5D7D /* Sentry */,
-				860409122DDD5F090095781D /* FirebaseAnalytics */,
 			);
 			productName = Easydict;
 			productReference = C99EEB182385796700FEE666 /* Easydict-debug.app */;
@@ -3299,7 +3301,6 @@
 				2721E4CE2AFE920700A059AC /* XCRemoteSwiftPackageReference "Alamofire" */,
 				03FD68B92B1DC59600FD388E /* XCRemoteSwiftPackageReference "CryptoSwift" */,
 				03A8308B2B405F8E00112834 /* XCRemoteSwiftPackageReference "Sparkle" */,
-				03A830932B4076FC00112834 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
 				038030932B4106800009230C /* XCRemoteSwiftPackageReference "CocoaLumberjack" */,
 				038EA1A82B41169C008A6DD1 /* XCRemoteSwiftPackageReference "ZipArchive" */,
 				038EA1AB2B41282F008A6DD1 /* XCRemoteSwiftPackageReference "swift-argument-parser" */,
@@ -3317,7 +3318,6 @@
 				D10A57012026121000000010 /* XCRemoteSwiftPackageReference "MacToast" */,
 				03E534BA2CE0D38C00B37264 /* XCRemoteSwiftPackageReference "AcknowList" */,
 				0354E91E2D3601500050E5BE /* XCRemoteSwiftPackageReference "swift-async-algorithms" */,
-				61CCBB09A2214ECE9FB1ECFD /* XCRemoteSwiftPackageReference "sentry-cocoa" */,
 				03DD46182EDB38D1009E5D7B /* XCRemoteSwiftPackageReference "SwiftLintPlugins" */,
 			);
 			productRefGroup = C99EEB192385796700FEE666 /* Products */;
@@ -3427,7 +3427,6 @@
 				03779F142BB256B5008D3C42 /* EncryptedSecretKeys.plist in Resources */,
 				E35441AA3032BEB2002DB5A6 /* Easydict-27.icon in Resources */,
 				03B022E629231FA6001C7E63 /* Assets.xcassets in Resources */,
-				03D1C8782952B1CD00F2C7BD /* GoogleService-Info.plist in Resources */,
 				C4DE3D6D2AC00EB500C2B85D /* Localizable.xcstrings in Resources */,
 				031C66D62ED9F9E40025D190 /* dictionary-result.html in Resources */,
 			);
@@ -3741,6 +3740,7 @@
 				0A2A05A62B59757100EEA142 /* Bundle+AppInfo.swift in Sources */,
 				03FA677E2C2EFB10000FEA64 /* StreamService+Configuration.swift in Sources */,
 				40F5D52C2D65B1B900EDB997 /* DeepSeekService.swift in Sources */,
+				0C0DE6000000000000000003 /* OpenCodeGoService.swift in Sources */,
 				0337D3CA2E66AA5000B08437 /* SystemUtility+AX.swift in Sources */,
 				03F19D7C2E08FB060046C6F2 /* AppleLanguageMapper.swift in Sources */,
 				039785282CC678F400A49087 /* TranslationManager.swift in Sources */,
@@ -4254,15 +4254,13 @@
 				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_ENTITLEMENTS = Easydict/App/Easydict.entitlements;
 				CODE_SIGN_IDENTITY = $CODE_SIGN_IDENTITY;
-				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Developer ID Application";
 				CODE_SIGN_STYLE = Manual;
 				COMBINE_HIDPI_IMAGES = YES;
 				COPY_PHASE_STRIP = NO;
 				CURRENT_PROJECT_VERSION = 77;
 				DEAD_CODE_STRIPPING = YES;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
-				DEVELOPMENT_TEAM = "";
-				"DEVELOPMENT_TEAM[sdk=macosx*]" = 45Z6V4YD5U;
+				DEVELOPMENT_TEAM = "$(DEVELOPMENT_TEAM)";
 				ENABLE_APP_SANDBOX = NO;
 				ENABLE_DEBUG_DYLIB = YES;
 				ENABLE_HARDENED_RUNTIME = YES;
@@ -4411,14 +4409,6 @@
 				minimumVersion = 2.9.2;
 			};
 		};
-		03A830932B4076FC00112834 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/firebase/firebase-ios-sdk";
-			requirement = {
-				kind = upToNextMajorVersion;
-				minimumVersion = 11.13.0;
-			};
-		};
 		03DD46182EDB38D1009E5D7B /* XCRemoteSwiftPackageReference "SwiftLintPlugins" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/SimplyDanny/SwiftLintPlugins";
@@ -4449,14 +4439,6 @@
 			requirement = {
 				kind = upToNextMajorVersion;
 				minimumVersion = 5.12.0;
-			};
-		};
-		61CCBB09A2214ECE9FB1ECFD /* XCRemoteSwiftPackageReference "sentry-cocoa" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/getsentry/sentry-cocoa/";
-			requirement = {
-				kind = upToNextMajorVersion;
-				minimumVersion = 8.44.0;
 			};
 		};
 		967712E82B5B913600105E0F /* XCRemoteSwiftPackageReference "KeyHolder" */ = {
@@ -4590,16 +4572,6 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 2721E4CE2AFE920700A059AC /* XCRemoteSwiftPackageReference "Alamofire" */;
 			productName = Alamofire;
-		};
-		860409122DDD5F090095781D /* FirebaseAnalytics */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 03A830932B4076FC00112834 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
-			productName = FirebaseAnalytics;
-		};
-		8FA77A6C61B54C27803F5D7D /* Sentry */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 61CCBB09A2214ECE9FB1ECFD /* XCRemoteSwiftPackageReference "sentry-cocoa" */;
-			productName = Sentry;
 		};
 		967712E92B5B913600105E0F /* KeyHolder */ = {
 			isa = XCSwiftPackageProductDependency;

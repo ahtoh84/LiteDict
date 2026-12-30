@@ -16,7 +16,9 @@ final class QueryInputView: NSView, NSTextViewDelegate {
     override init(frame frameRect: NSRect) {
         super.init(frame: frameRect)
         wantsLayer = true
-        layer?.cornerRadius = 8
+        layer?.cornerRadius = 12
+        layer?.masksToBounds = true
+        layer?.borderWidth = 0.5
         updateBackground()
         addSubview(scroll)
         addSubview(toolbar)
@@ -237,5 +239,6 @@ final class QueryInputView: NSView, NSTextViewDelegate {
 
     private func updateBackground() {
         layer?.backgroundColor = queryColors.input.cgColor
+        layer?.borderColor = queryColors.cardBorder.cgColor
     }
 }

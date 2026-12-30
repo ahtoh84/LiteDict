@@ -18,9 +18,10 @@ final class QueryWindowMetrics {
         let config = AppConfiguration.shared
         for type in [QueryWindowType.main, .fixed, .mini] where config.windowFrameWithType(type) == .zero {
             let scale = 1727 / max(1, screen.frame.width)
+            let targetWidth = max(minimum.width, (type == .main ? 500 : 420) * scale)
             let frame = NSRect(
                 x: screen.visibleFrame.width / 2, y: screen.visibleFrame.height / 2,
-                width: (type == .main ? 500 : 420) * scale, height: minimum.height
+                width: targetWidth, height: minimum.height
             )
             config.setWindowFrame(frame, windowType: type)
         }
@@ -62,7 +63,11 @@ final class QueryWindowMetrics {
     }
 
     func frame(for type: QueryWindowType) -> CGRect {
-        AppConfiguration.shared.windowFrameWithType(type)
+        var saved = AppConfiguration.shared.windowFrameWithType(type)
+        if saved.width > 0, saved.width < minimum.width {
+            saved.size.width = minimum.width
+        }
+        return saved
     }
 
     func save(_ window: QueryWindow) {

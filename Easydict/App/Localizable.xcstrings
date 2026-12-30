@@ -1942,85 +1942,85 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Easydict"
+            "value" : "LiteDict"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Easydict"
+            "value" : "LiteDict"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Easydict"
+            "value" : "LiteDict"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Easydict"
+            "value" : "LiteDict"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Easydict"
+            "value" : "LiteDict"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Easydict"
+            "value" : "LiteDict"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Easydict"
+            "value" : "LiteDict"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Easydict"
+            "value" : "LiteDict"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Easydict"
+            "value" : "LiteDict"
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Easydict"
+            "value" : "LiteDict"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Easydict"
+            "value" : "LiteDict"
           }
         },
         "ur" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Easydict"
+            "value" : "LiteDict"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Easydict"
+            "value" : "LiteDict"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Easydict"
+            "value" : "LiteDict"
           }
         }
       }
@@ -7136,85 +7136,85 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Über Easydict"
+            "value" : "Über LiteDict"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "About Easydict"
+            "value" : "About LiteDict"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Acerca de Easydict"
+            "value" : "Acerca de LiteDict"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "À propos d’Easydict"
+            "value" : "À propos d’LiteDict"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Informazioni su Easydict"
+            "value" : "Informazioni su LiteDict"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Easydict について"
+            "value" : "LiteDict について"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Easydict에 관하여"
+            "value" : "LiteDict에 관하여"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sobre o Easydict"
+            "value" : "Sobre o LiteDict"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "О программе Easydict"
+            "value" : "О программе LiteDict"
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O aplikácii Easydict"
+            "value" : "O aplikácii LiteDict"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Easydict Hakkında"
+            "value" : "LiteDict Hakkında"
           }
         },
         "ur" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Easydict کے بارے میں"
+            "value" : "LiteDict کے بارے میں"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "关于 Easydict"
+            "value" : "关于 LiteDict"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "關於 Easydict"
+            "value" : "關於 LiteDict"
           }
         }
       }
@@ -8720,85 +8720,85 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Easydict 🍃"
+            "value" : "LiteDict"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Easydict 🍃"
+            "value" : "LiteDict"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Easydict 🍃"
+            "value" : "LiteDict"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Easydict 🍃"
+            "value" : "LiteDict"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Easydict 🍃"
+            "value" : "LiteDict"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Easydict 🍃"
+            "value" : "LiteDict"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Easydict 🍃"
+            "value" : "LiteDict"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Easydict 🍃"
+            "value" : "LiteDict"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Easydict 🍃"
+            "value" : "LiteDict"
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Easydict 🍃"
+            "value" : "LiteDict"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Easydict 🍃"
+            "value" : "LiteDict"
           }
         },
         "ur" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Easydict 🍃"
+            "value" : "LiteDict"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Easydict 🍃"
+            "value" : "LiteDict"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Easydict 🍃"
+            "value" : "LiteDict"
           }
         }
       }
@@ -27129,6 +27129,29 @@
         }
       }
     },
+    "service.opencode_go.name" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OpenCode Go"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OpenCode Go"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OpenCode Go"
+          }
+        }
+      }
+    },
     "service.openai.name" : {
       "localizations" : {
         "de" : {
@@ -28633,85 +28656,85 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Wörterbuch und Übersetzer für macOS – schlank, elegant und quelloffen."
+            "value" : "A lightweight macOS dictionary & translation app."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "A concise and elegant open-source macOS dictionary & translation app."
+            "value" : "A lightweight macOS dictionary & translation app."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Una app de diccionario y traducción para macOS, concisa, elegante y de código abierto."
+            "value" : "A lightweight macOS dictionary & translation app."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Un dictionnaire et traducteur open source pour macOS, simple et élégant."
+            "value" : "A lightweight macOS dictionary & translation app."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Un dizionario e traduttore open source per macOS, semplice ed elegante."
+            "value" : "A lightweight macOS dictionary & translation app."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "シンプルで洗練されたオープンソースの macOS 辞書・翻訳アプリ"
+            "value" : "A lightweight macOS dictionary & translation app."
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "간결하고 세련된 Mac용 오픈 소스 사전 및 번역 앱"
+            "value" : "A lightweight macOS dictionary & translation app."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dicionário e tradutor de código aberto para macOS com uma interface simples e elegante."
+            "value" : "A lightweight macOS dictionary & translation app."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Словарь и переводчик для macOS с открытым исходным кодом и лаконичным интерфейсом."
+            "value" : "A lightweight macOS dictionary & translation app."
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Stručná a elegantná open-source slovníková a prekladová aplikácia pre macOS."
+            "value" : "A lightweight macOS dictionary & translation app."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sade ve şık, açık kaynaklı bir macOS sözlük ve çeviri uygulaması."
+            "value" : "A lightweight macOS dictionary & translation app."
           }
         },
         "ur" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "macOS کے لیے ایک سادہ، نفیس اور اوپن سورس لغت اور ترجمہ ایپ۔"
+            "value" : "A lightweight macOS dictionary & translation app."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "一款简洁优雅的开源 macOS 词典翻译 App"
+            "value" : "轻量 macOS 词典与翻译工具"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "一款簡潔優雅的開源 macOS 詞典翻譯 App"
+            "value" : "輕量 macOS 詞典與翻譯工具"
           }
         }
       }
@@ -50540,6 +50563,98 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "生詞本寫入失敗，請重新選擇目錄。"
+          }
+        }
+      }
+    },
+    "setting.general.window_opacity.label" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Background Opacity"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "背景不透明度"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "背景不透明度"
+          }
+        }
+      }
+    },
+    "setting.general.window_opacity.clear" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clear"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "通透"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "通透"
+          }
+        }
+      }
+    },
+    "setting.general.window_opacity.solid" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Solid"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "扎实"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "紮實"
+          }
+        }
+      }
+    },
+    "setting.general.window_opacity.reduced_hint" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disabled while Reduce Transparency is enabled in macOS Accessibility settings."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "系统已开启「降低透明度」，此选项暂不可用。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "系統已開啟「降低透明度」，此選項暫不可用。"
           }
         }
       }

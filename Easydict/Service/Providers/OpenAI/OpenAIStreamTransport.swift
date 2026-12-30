@@ -27,9 +27,17 @@ struct OpenAIStreamTransport: Sendable {
         query: ChatQuery,
         url: URL,
         apiKey: String,
+        sendsAzureAPIKeyHeader: Bool = true,
+        additionalHeaders: [String: String] = [:],
         onResult: @escaping @Sendable (ChatStreamResult) -> ()
     ) async throws {
-        let request = try makeRequest(query: query, url: url, apiKey: apiKey)
+        let request = try makeRequest(
+            query: query,
+            url: url,
+            apiKey: apiKey,
+            sendsAzureAPIKeyHeader: sendsAzureAPIKeyHeader,
+            additionalHeaders: additionalHeaders
+        )
         _ = try await stream(request: request, onResult: onResult)
     }
 
@@ -77,7 +85,14 @@ struct OpenAIStreamTransport: Sendable {
         return text
     }
 
-    func makeRequest(query: ChatQuery, url: URL, apiKey: String) throws -> URLRequest {
+    func makeRequest(
+        query: ChatQuery,
+        url: URL,
+        apiKey: String,
+        sendsAzureAPIKeyHeader: Bool = true,
+        additionalHeaders: [String: String] = [:]
+    ) throws
+        -> URLRequest {
         var query = query
         query.stream = true
 
@@ -88,7 +103,12 @@ struct OpenAIStreamTransport: Sendable {
         request.setValue("application/json", forHTTPHeaderField: "Content-Type")
         if !apiKey.isEmpty {
             request.setValue("Bearer \(apiKey)", forHTTPHeaderField: "Authorization")
-            request.setValue(apiKey, forHTTPHeaderField: "api-key")
+            if sendsAzureAPIKeyHeader {
+                request.setValue(apiKey, forHTTPHeaderField: "api-key")
+            }
+        }
+        for (name, value) in additionalHeaders {
+            request.setValue(value, forHTTPHeaderField: name)
         }
         request.httpBody = try JSONEncoder().encode(query)
         return request

@@ -1,138 +1,64 @@
-<p align="center">
-  <img src="https://raw.githubusercontent.com/tisfeng/ImageBed/main/uPic/icon_512x512@2x.png" height="256">
-  <h1 align="center">Easydict</h1>
-  <h4 align="center"> Easy to look up words or translate text</h4>
-<p align="center"> 
-<a href="https://github.com/tisfeng/easydict/blob/main/LICENSE">
-<img src="https://img.shields.io/github/license/tisfeng/easydict"
-            alt="License"></a>
-<a href="https://github.com/tisfeng/Easydict/releases">
-<img src="https://img.shields.io/github/downloads/tisfeng/easydict/total.svg"
-            alt="Downloads"></a>
-<a href="https://img.shields.io/badge/-macOS-black?&logo=apple&logoColor=white">
-<img src="https://img.shields.io/badge/-macOS-black?&logo=apple&logoColor=white"
-            alt="macOS"></a>  
-</p>
+# LiteDict
 
-<div align="center">
-<a href="./README_ZH.md">中文</a> &nbsp;&nbsp;|&nbsp;&nbsp; <a href="./README.md">English</a> &nbsp;&nbsp;|&nbsp;&nbsp; <a href="https://easydict.app/">Website</a>
-</div>
-
-## Easydict
-
-Easydict is a free, open-source dictionary and translator for macOS.
-
-It works out of the box and detects the language automatically. Type a word, select a passage, or use OCR to capture text on screen to compare definitions, translations, and AI explanations in one window.
-
-Choose from **over 20 services**, including Apple Dictionary, MDict, Youdao Dictionary, Apple Translate, DeepL, Google, Bing, OpenAI, Gemini, Claude, and DeepSeek. You can also run local models with Ollama or connect command-line tools such as Codex and Claude Code.
-
-[Explore all services](./docs/user-docs/en/SERVICES.md) · [User guide](./docs/user-docs/en/GUIDE.md) · [Official website](https://easydict.app/)
-
-![Log](https://raw.githubusercontent.com/tisfeng/ImageBed/main/uPic/Log-1688378715.png)
-
-> [!NOTE]
-> **🙋 Looking for Contributors**
->
-> As Easydict grows, we're getting more issues and pull requests. We'd love your help answering questions, reproducing bugs, discussing feature requests, reviewing PRs, and testing changes.
->
-> You don't need to write code to contribute. Developers, product managers, UI/UX designers, and enthusiastic users are all welcome.
->
-> [Learn how to get involved](https://github.com/tisfeng/Easydict/issues/1475)
-
-<table>
-    <td> <img src="https://raw.githubusercontent.com/tisfeng/ImageBed/main/uPic/iShot_2023-05-28_16.32.18-1685262784.png">
-    <td> <img src="https://raw.githubusercontent.com/tisfeng/ImageBed/main/uPic/iShot_2023-05-28_16.32.26-1685262803.png">
-</table>
-
-## Features
-
-- 🚀 Automatic language detection and 52 translation languages
-- 🖱️ Translate selected text by hovering over the lookup icon or pressing a shortcut
-- 📸 Translate a screenshot or copy the recognized text straight to the clipboard
-- 🔊 Listen to text with a choice of text-to-speech services
-- 🌐 Choose from over 20 services, including system dictionaries, online translation, and local AI models
-
-**If you like this app, please consider giving it a [Star](https://github.com/tisfeng/Easydict) ⭐️, thanks! (^-^)**
-
-## Installation
-
-Requires macOS 14 or later. Download [2.31.0](https://github.com/tisfeng/Easydict/releases/tag/2.31.0) for macOS 13 or [2.7.2](https://github.com/tisfeng/Easydict/releases/tag/2.7.2) for macOS 11 and 12.
-
-### Homebrew Installation (Recommended)
-
-```bash
-brew install --cask easydict
-```
-
-### Manual Installation
-
-[Download](https://github.com/tisfeng/Easydict/releases) the latest release.
+基于 [tisfeng/Easydict](https://github.com/tisfeng/Easydict) 二次开发的轻量、现代 macOS 词典与翻译工具，适配 **macOS 27 Liquid Glass（液态玻璃）** 设计语言，并原生集成 **OpenCode Go**。
 
 ---
 
-## Usage
+## 版权与开源协议（Copyright & License）
 
-| Action | How to use it | Preview |
-| --- | --- | --- |
-| Typed text | Press `⌥ + A`, type your text, then press Return. | ![Typed text](https://raw.githubusercontent.com/tisfeng/ImageBed/main/uPic/iShot_2023-01-20_11.28.46-1674185354.gif) |
-| Mouse selection | Select text and hover over the lookup icon. | ![Mouse selection](https://raw.githubusercontent.com/tisfeng/ImageBed/main/uPic/iShot_2023-01-20_11.01.35-1674183779.gif) |
-| Selection shortcut | Select text and press `⌥ + D`. | ![Selection shortcut](https://raw.githubusercontent.com/tisfeng/ImageBed/main/uPic/iShot_2023-01-20_11.24.37-1674185125.gif) |
-| Screenshot translation | Press `⌥ + S` and select an area to translate. | ![Screenshot translation](https://raw.githubusercontent.com/tisfeng/ImageBed/main/uPic/iShot_2023-01-20_11.26.25-1674185209.gif) |
-| Silent OCR | Press `⌥ + ⇧ + S` and select an area to copy its text to the clipboard. | ![Silent OCR](https://github.com/Jerry23011/Easydict/assets/89069957/c16f3c20-1748-411e-be04-11d8fe0e61af) |
+- **上游项目**：本项目基于开源软件 **[Easydict](https://github.com/tisfeng/Easydict)** 进行修改和二次开发。
+- **原作者版权**：`Copyright © 2023-2026 tisfeng / izual. All rights reserved.`
+- **本分支修改**：`Modified by ahtoh84 (2026).`
+- **开源许可**：遵循原项目的 **GNU General Public License v3.0 (GPLv3)** 协议开源，完整许可证文本保留在根目录 [LICENSE](./LICENSE) 中，并按 GPLv3 要求保留全部原始版权声明与修改说明。
 
----
-
-## Documentation
-
-- 📖 [Complete Usage Guide](./docs/user-docs/en/GUIDE.md) - Detailed features, configuration and tips
-- 💻 [Command Line Tool (CLI)](./docs/user-docs/en/CLI.md) - Terminal translation, polishing, OCR, TTS, favorites, and Anki
-- 🌐 [Services Overview](./docs/user-docs/en/SERVICES.md) - Complete service list and access requirements
-- 🍎 [How to use Apple Dictionary](./docs/user-docs/en/How-to-use-macOS-system-dictionary-in-Easydict.md)
-- 📚 [How to use MDict](./docs/user-docs/en/How-to-use-MDict-in-Easydict.md)
-- 🍎 [How to use Apple Translate](./docs/user-docs/en/How-to-use-macOS-system-translation-in-Easydict.md)
-
-## Feedback and contributions
-
-**External pull requests are temporarily by invitation only.** Before writing code, discuss your idea in an [issue](https://github.com/tisfeng/Easydict/issues) and wait for a maintainer’s invitation and confirmation from the bot. Link that issue in your PR. The bot closes uninvited PRs, including drafts. See the [contribution guide](./website/src/docs-content/en/contributing.md#pr-invitations).
-
-Issues, discussion, and reviews remain open to everyone in any language. Our translation bot helps us understand each other.
-
-Search [existing issues](https://github.com/tisfeng/Easydict/issues) first. For bugs, include steps to reproduce the problem and remove private information from logs before sharing them. For suggestions, describe your use case and the outcome you want.
-
-[Contributing](https://easydict.app/docs/contributing/) · [Build from source](./docs/agents/build-and-test.md#build-from-source) · [Help translate Easydict](./docs/user-docs/en/How-to-translate-Easydict.md)
+> This project is a derivative work based on [tisfeng/Easydict](https://github.com/tisfeng/Easydict), licensed under the **GNU General Public License v3.0 (GPLv3)**. Original copyright belongs to **tisfeng / izual** (`Copyright © 2023-2026`). Modifications by **ahtoh84** (2026) are distributed under the same GPLv3 license.
 
 ---
 
-## Acknowledgements
+## 相对原版的主要改动
 
-- This project was inspired by [saladict](https://github.com/crimx/ext-saladict) and [Bob](https://github.com/ripperhe/Bob), and the initial version was made based on [Bob (GPL-3.0)](https://github.com/1xiaocainiao/Bob). Easydict has made many improvements and optimizations on the original project, and many features and UI are referenced from Bob.
-- Screenshot feature is based on [isee15](https://github.com/isee15)'s [Capture-Screen-For-Multi-Screens-On-Mac](https://github.com/isee15/Capture-Screen-For-Multi-Screens-On-Mac), and optimized on this project.
-- Select text feature is referenced from [PopClip](https://pilotmoon.com/popclip/).
+### 1. 原生集成 OpenCode Go
+- 新增独立的 `OpenCodeGoService`（`Easydict/Service/Providers/OpenCodeGo/OpenCodeGoService.swift`），使用官方 OpenCode 图标。
+- 默认端点：`https://opencode.ai/inference/go/openai/v1/chat/completions`
+- 默认模型：`deepseek-v4.1-flash`（可选 `deepseek-v4.1-flash-fast`）
+- 自动生成并持久化稳定的 `x-opencode-session` 请求头，不发送多余的 Azure `api-key` 请求头，支持流式/非流式切换。
+- 「翻译并替换 / 润色并替换」及本地 AI 工具回退默认走 `OpenCodeGoService`。
 
-## Statement
+### 2. 精简服务、去遥测与去上游更新
+- **移除内置额度服务**：删除 `BuiltInAI`、`Polishing`、`Summary`、`Explain`、`NiuTrans`、`Caiyun` 以及未使用的 `MDict`、`Bing`、`Youdao` 注册。
+- **默认启用 6 个清爽服务**：`AppleDictionary`、`Apple`、`Google`、`DeepL`、`Ollama`、`OpenCodeGo`，同时保留全部第三方 BYOK API 与本机 CLI Agent 按需在设置中添加。
+- **彻底剥离遥测依赖**：从 `project.pbxproj` 与 `Package.resolved` 移除 `firebase-ios-sdk`、`sentry-cocoa`、`GoogleService-Info.plist` 及对应十余个传递依赖，`AnalyticsService` 改为零依赖空实现。
+- **移除上游更新与多余入口**：禁用 Sparkle 自动检查更新与上游 `SUFeedURL`，移除菜单栏/设置页原项目跳转链接、隐私遥测假开关、应用集成与 Anki Connect 入口。
 
-Easydict is licensed under the [GPL-3.0](https://github.com/tisfeng/Easydict/blob/main/LICENSE) open source license, which is for learning and communication only. Anyone can get this product and source code for free. If you believe that your legal rights have been violated, please contact the [author](https://github.com/tisfeng) immediately. You can use the source code freely, but you must attach the corresponding license and copyright.
-
-## Sponsor
-
-Easydict is a free and open source project. If you like this project and find it helpful, you can consider sponsoring this project to support it, so that it can go further.
-
-Thanks to [@CanglongCl](https://github.com/CanglongCl) for providing the Apple Developer account, which solved the app [signature issue](https://github.com/tisfeng/Easydict/issues/2), allowing more people to use Easydict conveniently.
-
-<div>
-  <img src="https://raw.githubusercontent.com/tisfeng/ImageBed/main/uPic/IMG_4739-1684680971.JPG" width="30%">
-</div>
-
-Thanks to all sponsors for their generous support. For details, please see the [Sponsor List](./docs/user-docs/en/SPONSOR_LIST.md).
+### 3. macOS 27 Liquid Glass（液态玻璃）界面与全局透明度
+- **查词浮窗**：接入原生 `NSGlassEffectView`（`.regular` / `.clear`），标题栏图钉与快捷按钮独立置顶不遮挡；半透明卡片配合极细描边与展开分割线，无障碍「降低透明度」开启时自动回退高对比实底；修正宽屏下初始窗口过窄问题。
+- **划词悬浮球**：升级为 `26×26` 胶囊 `NSGlassEffectView`，在 macOS 27 上启用 `effectIsInteractive = true`。
+- **设置面板**：从 `960 × 720` 收窄至紧凑的 `700 × 580`，同步接入原生液态玻璃底板与连续曲率圆角卡片。
+- **全局背景不透明度滑块**：在「通用设置」中支持 `20% ~ 100%` 实时调节，查词窗、设置窗与服务列表同步响应，文字始终保持 100% 清晰锐利。
 
 ---
 
-## Star History
+## 本地构建
 
-<a href="https://www.star-history.com/?repos=tisfeng%2Feasydict&amp;type=date&amp;legend=top-left">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=tisfeng%2Feasydict&amp;type=Date&amp;theme=dark" />
-    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=tisfeng%2Feasydict&amp;type=Date" />
-    <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=tisfeng%2Feasydict&amp;type=Date" />
-  </picture>
-</a>
+环境要求：Apple Silicon Mac + **Xcode 27+**（纯 Swift + Swift Package Manager，无需 CocoaPods）。
+
+1. 克隆仓库并在 Xcode → Settings → Accounts 登录个人 Apple ID。
+2. 配置本地调试签名：
+   ```bash
+   ./BuildTools/setup-team.sh
+   ```
+3. 在 Xcode 中打开 `Easydict.xcodeproj`，选择 `Easydict` scheme 按 `⌘ + R` 运行；或使用命令行编译 Release 版本：
+   ```bash
+   xcodebuild build \
+     -project Easydict.xcodeproj \
+     -scheme Easydict \
+     -configuration Release \
+     PRODUCT_NAME=LiteDict \
+     PRODUCT_BUNDLE_IDENTIFIER=com.yourname.LiteDict \
+     DEVELOPMENT_TEAM=<YOUR_TEAM_ID> \
+     CODE_SIGN_STYLE=Automatic \
+     CODE_SIGN_IDENTITY="Apple Development" \
+     -allowProvisioningUpdates
+   ```
+
+> **macOS 27.3+ 划词权限提示**：首次运行后，请前往 **系统设置 → 隐私与安全性 → 系统与 App 保护覆盖**（原「辅助功能」）中为 **LiteDict** 授权。

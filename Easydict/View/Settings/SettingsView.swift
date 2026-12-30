@@ -72,13 +72,10 @@ enum SettingsTab: String, CaseIterable, Identifiable {
     }
 
     @MainActor @ViewBuilder
-    func content(showHTTP: Binding<Bool>, selectServices: @escaping () -> ()) -> some View {
+    func content(showHTTP: Binding<Bool>) -> some View {
         switch self {
         case .general:
-            GeneralTab {
-                showHTTP.wrappedValue = true
-                selectServices()
-            }
+            GeneralTab()
         case .service:
             ServiceTab(showHTTP: showHTTP)
         case .translation:
@@ -115,11 +112,12 @@ struct SettingsView: View {
     var body: some View {
         TabView(selection: selection) {
             ForEach(SettingsTab.allCases) { tab in
-                tab.content(showHTTP: $showHTTP) { selection.wrappedValue = .service }
+                tab.content(showHTTP: $showHTTP)
                     .tabItem { tab.tabItemLabel }
                     .tag(tab)
             }
         }
+        .scrollContentBackground(.hidden)
         .background(WindowAccessor(window: $window))
         .onAppear {
             configureWindowFrame()
@@ -137,12 +135,26 @@ struct SettingsView: View {
         ) { _ in
             configureWindowFrame()
         }
+        .onReceive(
+            NSWorkspace.shared.notificationCenter.publisher(
+                for: NSWorkspace.accessibilityDisplayOptionsDidChangeNotification
+            )
+        ) { _ in
+            configureWindowGlass()
+        }
+        .onChange(of: windowGlassOpacity) {
+            configureWindowGlass()
+        }
+        .onChange(of: appearanceType) {
+            DispatchQueue.main.async { configureWindowGlass() }
+        }
     }
 
     // MARK: Private
 
-    private static let settingsWindowWidth: CGFloat = 960
-    private static let settingsWindowHeight: CGFloat = 720
+    private static let settingsWindowWidth: CGFloat = 700
+    private static let settingsWindowHeight: CGFloat = 580
+    private static let glassIdentifier = NSUserInterfaceItemIdentifier("LiteDictSettingsGlass")
     private static let screenEdgeInset: CGFloat = 20
     private static let maxHeightScreenRatio: CGFloat = 0.88
 
@@ -150,6 +162,8 @@ struct SettingsView: View {
     @State private var window: NSWindow?
 
     @Default(.settingsSelectedTab) private var settingsSelectedTab
+    @Default(.windowGlassOpacity) private var windowGlassOpacity
+    @Default(.appearanceType) private var appearanceType
 
     private var selection: Binding<SettingsTab> {
         Binding(
@@ -214,6 +228,42 @@ struct SettingsView: View {
             window.minSize = newRect.size
             window.maxSize = newRect.size
         }
+
+        configureWindowGlass()
+    }
+
+    private func configureWindowGlass() {
+        guard let window else { return }
+        let reduceTransparency = NSWorkspace.shared.accessibilityDisplayShouldReduceTransparency
+        window.titlebarAppearsTransparent = true
+
+        guard #available(macOS 26.0, *),
+              let themeFrame = window.contentView?.superview
+        else { return }
+
+        window.isOpaque = reduceTransparency
+        window.backgroundColor = reduceTransparency ? .windowBackgroundColor : .clear
+
+        if let existing = themeFrame.subviews
+            .first(where: { $0.identifier == Self.glassIdentifier }) as? NSGlassEffectView {
+            existing.isHidden = reduceTransparency
+            QueryColors.applyGlassStyle(
+                to: existing,
+                appearance: window.effectiveAppearance,
+                opacity: windowGlassOpacity
+            )
+            return
+        }
+
+        let glass = NSGlassEffectView(frame: themeFrame.bounds)
+        glass.identifier = Self.glassIdentifier
+        glass.cornerRadius = 16
+        glass.autoresizingMask = [.width, .height]
+        glass.wantsLayer = true
+        glass.layer?.zPosition = -1000
+        QueryColors.applyGlassStyle(to: glass, appearance: window.effectiveAppearance, opacity: windowGlassOpacity)
+        glass.isHidden = reduceTransparency
+        themeFrame.addSubview(glass, positioned: .below, relativeTo: nil)
     }
 }
 

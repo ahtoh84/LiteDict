@@ -17,7 +17,9 @@ final class ResultHeaderView: NSView {
     override init(frame frameRect: NSRect) {
         super.init(frame: frameRect)
         wantsLayer = true
-        for view in [icon, name, model, error, loading, arrow, retry, stop] { addSubview(view) }
+        for view in [icon, name, model, error, loading, arrow, retry, stop, separator] { addSubview(view) }
+        separator.wantsLayer = true
+        separator.isHidden = true
         name.isEditable = false
         name.isBordered = false
         name.backgroundColor = .clear
@@ -85,6 +87,7 @@ final class ResultHeaderView: NSView {
         CATransaction.commit()
         retry.frame = arrowFrame.offsetBy(dx: -22, dy: 0)
         stop.frame = retry.frame
+        separator.frame = NSRect(x: 10, y: 0, width: max(0, bounds.width - 20), height: 0.5)
     }
 
     override func viewDidChangeEffectiveAppearance() {
@@ -118,6 +121,7 @@ final class ResultHeaderView: NSView {
         retry.isHidden = !stop.isHidden || (!row.dictionaryFailed && (result.error == nil || result.isWarningErrorType))
         needsLayout = true
         let expanded = row.showsContent
+        separator.isHidden = !expanded
         arrow.toolTip = expanded ? NSLocalizedString("common.hide", comment: "") : NSLocalizedString(
             "common.show",
             comment: ""
@@ -143,10 +147,12 @@ final class ResultHeaderView: NSView {
     private var arrowState: (rowID: ObjectIdentifier, expanded: Bool)?
     private let stop = QueryButton(frame: .zero)
     private let retry = QueryButton(frame: .zero)
+    private let separator = NSView(frame: .zero)
     private var modelSubscription: AnyCancellable?
 
     private func updateColors() {
         layer?.backgroundColor = queryColors.header.cgColor
+        separator.layer?.backgroundColor = queryColors.separator.cgColor
         name.textColor = queryColors.text.withAlphaComponent(0.85)
         retry.image = NSImage.querySymbol(.arrowClockwiseCircle)?
             .imageWithTintColor(queryColors.tint)

@@ -148,7 +148,9 @@ extension LocalAPIService {
         }
 
         guard let name = requested?.trimmingCharacters(in: .whitespacesAndNewlines), !name.isEmpty else {
-            return tool
+            let fallback = OpenCodeGoService()
+            fallback.overrideChatMessageBuilder = tool.chatMessageDicts
+            return fallback
         }
         // Translation-only providers and other tools bypass the shared chat prompt builder.
         guard let id = canonicalServiceTypeID(name),

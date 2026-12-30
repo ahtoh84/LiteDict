@@ -245,15 +245,31 @@ final class ServiceStore {
     private let decoder = JSONDecoder()
 
     private let defaultServiceTypeIDs: [String] = [
-        ServiceType.youdao.rawValue,
+        ServiceType.appleDictionary.rawValue,
+        ServiceType.apple.rawValue,
+        ServiceType.google.rawValue,
         ServiceType.deepL.rawValue,
-        ServiceType.builtInAI.rawValue,
+        ServiceType.ollama.rawValue,
+        ServiceType.openCodeGo.rawValue,
     ]
 
     /// Ensures all known services have stored defaults for each window type.
     private func setup() {
-        refreshCustomOpenAINames()
+        let supported = Set(QueryServiceFactory.shared.allServiceTypeIDs)
         let allWindowTypes: [QueryWindowType] = [.mini, .fixed, .main]
+
+        for windowType in allWindowTypes {
+            let storageKey = serviceTypesKey(of: windowType)
+            if let storedTypes = userDefaults.array(forKey: storageKey) as? [String] {
+                let filtered = storedTypes.filter { supported.contains(ServiceIdentifier($0).serviceType.rawValue) }
+                if filtered.count != storedTypes.count {
+                    let migrated = filtered.isEmpty ? defaultServiceTypeIDs : filtered
+                    userDefaults.set(migrated, forKey: storageKey)
+                }
+            }
+        }
+
+        refreshCustomOpenAINames()
 
         for windowType in allWindowTypes {
             let serviceTypeIds = allServiceTypes(windowType)

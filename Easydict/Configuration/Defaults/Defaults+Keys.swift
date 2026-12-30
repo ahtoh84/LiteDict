@@ -51,6 +51,7 @@ extension Defaults.Keys {
     static let ocrServiceID = Key<String>("EZConfiguration_kOCRServiceID", default: ServiceType.apple.rawValue)
     static let enableQueryRecords = Key<Bool>("EZConfiguration_kEnableQueryRecords", default: false)
     static let settingsSelectedTab = Key<String>("EZConfiguration_kSettingsSelectedTab", default: "general")
+    static let windowGlassOpacity = Key<Double>("EZConfiguration_kWindowGlassOpacity", default: 0.70)
     static let autoQueryOCRText = Key<Bool>("EZConfiguration_kAutoQueryOCTTextKey", default: true)
     static let autoQuerySelectedText = Key<Bool>(
         "EZConfiguration_kAutoQuerySelectedTextKey", default: true

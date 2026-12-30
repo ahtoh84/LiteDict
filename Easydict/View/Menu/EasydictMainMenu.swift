@@ -18,11 +18,7 @@ struct EasydictMainMenu: Commands {
         ShortcutCommands(language: language)
 
         // Override Help
-        CommandGroup(replacing: .help) {
-            Button(I18nHelper.localizedString("menubar.feedback", language: language)) {
-                openURL(AppConstants.issuesURL)
-            }
-        }
+        CommandGroup(replacing: .help) {}
 
         // Override About
         CommandGroup(replacing: .appInfo) {
@@ -32,20 +28,10 @@ struct EasydictMainMenu: Commands {
                 Text(verbatim: I18nHelper.localizedString("menubar.about", language: language))
             }
         }
-
-        // Check for updates
-        CommandGroup(after: .appInfo, addition: {
-            Button {
-                AppUpdater.shared.updater.checkForUpdates()
-            } label: {
-                Text(verbatim: I18nHelper.localizedString("app.check_updates", language: language))
-            }
-        })
     }
 
     // MARK: Private
 
-    @Environment(\.openURL) private var openURL
     @AppStorage(AppLanguage.preferenceKey) private var language = AppLanguage.current
 }
 

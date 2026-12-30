@@ -131,8 +131,12 @@ final class QueryServiceFactory {
 
     private let serviceRegistrations: [ServiceRegistration] = [
         .init(.appleDictionary, AppleDictionaryService.self, "service.apple_dictionary.name", apiKeyRequirement: .none),
-        .init(.mDict, MDictService.self, "service.mdict.name", apiKeyRequirement: .none),
-        .init(.youdao, YoudaoService.self, "service.youdao.name", apiKeyRequirement: .none),
+        .init(.apple, AppleService.self, "service.apple.name", apiKeyRequirement: .none),
+        .init(.google, GoogleService.self, "service.google.name", apiKeyRequirement: .none),
+        .init(.deepL, DeepLService.self, "service.deepl.name", apiKeyRequirement: .none),
+        .init(.ollama, OllamaService.self, "service.ollama.name", apiKeyRequirement: .none),
+        .init(.openCodeGo, OpenCodeGoService.self, "service.opencode_go.name"),
+        // Third-party APIs (BYOK)
         .init(.openAI, OpenAIService.self, "service.openai.name"),
         .init(.qianfan, QianfanService.self, "service.qianfan.name"),
         .init(.deepSeek, DeepSeekService.self, "service.deepseek.name"),
@@ -140,7 +144,14 @@ final class QueryServiceFactory {
         .init(.zhipu, ZhipuService.self, "service.zhipu.name"),
         .init(.miniMax, MiniMaxService.self, "service.minimax.name"),
         .init(.tokenHub, TokenHubService.self, "service.tokenhub.name"),
-        .init(.builtInAI, BuiltInAIService.self, "service.built_in_ai.name", apiKeyRequirement: .builtIn),
+        .init(.gemini, GeminiService.self, "service.gemini.name"),
+        .init(.claude, ClaudeService.self, "service.claude.name"),
+        .init(.customOpenAI, CustomOpenAIService.self, "service.custom_openai.name", allowsMultipleInstances: true),
+        .init(.baidu, BaiduService.self, "service.baidu.name"),
+        .init(.volcano, VolcanoService.self, "service.volcano.name"),
+        .init(.alibaba, AliService.self, "service.ali.name"),
+        .init(.doubao, DoubaoService.self, "service.doubao.name"),
+        // Local CLI Agents
         .init(.claudeCode, ClaudeCodeService.self, "service.claude_code.name", apiKeyRequirement: .agentCLI),
         .init(.codexCLI, CodexService.self, "service.codex_cli.name", apiKeyRequirement: .agentCLI),
         .init(.gitHubCopilot, GitHubCopilotService.self, "service.github_copilot.name", apiKeyRequirement: .agentCLI),
@@ -150,23 +161,6 @@ final class QueryServiceFactory {
             "service.antigravity_cli.name",
             apiKeyRequirement: .agentCLI
         ),
-        .init(.gemini, GeminiService.self, "service.gemini.name"),
-        .init(.claude, ClaudeService.self, "service.claude.name"),
-        .init(.ollama, OllamaService.self, "service.ollama.name", apiKeyRequirement: .none),
-        .init(.polishing, PolishingService.self, "service.polishing.name", apiKeyRequirement: .builtIn),
-        .init(.summary, SummaryService.self, "service.summary.name", apiKeyRequirement: .builtIn),
-        .init(.explain, ExplainService.self, "service.explain.name", apiKeyRequirement: .builtIn),
-        .init(.customOpenAI, CustomOpenAIService.self, "service.custom_openai.name", allowsMultipleInstances: true),
-        .init(.deepL, DeepLService.self, "service.deepl.name", apiKeyRequirement: .none),
-        .init(.google, GoogleService.self, "service.google.name", apiKeyRequirement: .none),
-        .init(.apple, AppleService.self, "service.apple.name", apiKeyRequirement: .none),
-        .init(.baidu, BaiduService.self, "service.baidu.name"),
-        .init(.bing, BingService.self, "service.bing.name", apiKeyRequirement: .none),
-        .init(.volcano, VolcanoService.self, "service.volcano.name"),
-        .init(.niuTrans, NiuTransService.self, "service.niutrans.name", apiKeyRequirement: .builtIn),
-        .init(.caiyun, CaiyunService.self, "service.caiyun.name", apiKeyRequirement: .builtIn),
-        .init(.alibaba, AliService.self, "service.ali.name"),
-        .init(.doubao, DoubaoService.self, "service.doubao.name"),
     ]
 
     private func registration(for serviceType: ServiceType) -> ServiceRegistration? {

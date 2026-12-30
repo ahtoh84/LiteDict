@@ -46,6 +46,7 @@ public struct ServiceType: RawRepresentable, Hashable, Sendable {
     public static let mDict = Self(rawValue: "MDict")
     public static let gitHubCopilot = Self(rawValue: "GitHubCopilot")
     public static let antigravityCLI = Self(rawValue: "AntigravityCLI")
+    public static let openCodeGo = Self(rawValue: "OpenCodeGo")
 
     public let rawValue: String
 }

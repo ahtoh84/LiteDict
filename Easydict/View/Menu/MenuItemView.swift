@@ -52,18 +52,11 @@ struct MenuItemView: View {
             Divider()
 
             settingItem.keyboardShortcut(.init(","))
-            checkUpdateItem
             helpItem
 
             Divider()
 
             quitItem.keyboardShortcut(.init("q"))
-        }
-        .task(id: includeBetaUpdates) {
-            latestVersion = await GitHubReleaseFetcher.newerVersion(
-                than: currentVersion,
-                includePrerelease: includeBetaUpdates
-            )
         }
     }
 
@@ -75,28 +68,17 @@ struct MenuItemView: View {
 
     // MARK: Private
 
-    @ObservedObject private var store = MenuItemStore()
-
     @State private var currentVersion =
         Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? ""
 
-    @State private var latestVersion: String?
-
     @Environment(\.openSettings) private var openSettings
-    @Environment(\.openURL) private var openURL
 
     @Default(.showOCRMenuItems) private var showOCRMenuItems
     @Default(.mouseSelectTranslateWindowType) private var mouseSelectTranslateWindowType
     @Default(.shortcutSelectTranslateWindowType) private var shortcutSelectTranslateWindowType
-    @Default(.includeBetaUpdates) private var includeBetaUpdates
 
     private var versionString: String {
-        let defaultLabel = "Easydict  \(currentVersion)"
-        if let latestVersion {
-            return defaultLabel + "  (✨\(latestVersion) )"
-        } else {
-            return defaultLabel
-        }
+        "LiteDict  \(currentVersion)"
     }
 
     @ViewBuilder private var screenshotItem: some View {
@@ -143,9 +125,7 @@ struct MenuItemView: View {
 
     /// Version item
     @ViewBuilder private var versionItem: some View {
-        Button(versionString) {
-            openURL(AppConstants.releasesURL)
-        }
+        Text(versionString)
     }
 
     /// Settings item
@@ -155,16 +135,6 @@ struct MenuItemView: View {
             NSApp.activateApp()
             openSettings()
         }
-    }
-
-    /// Check Updates item
-    @ViewBuilder private var checkUpdateItem: some View {
-        Button("app.check_updates") {
-            logInfo("Check Updates")
-            NSApp.activateApp()
-            AppUpdater.shared.updater.checkForUpdates()
-        }
-        .disabled(!store.canCheckForUpdates)
     }
 
     /// Quit item
@@ -178,10 +148,6 @@ struct MenuItemView: View {
     /// Help item
     @ViewBuilder private var helpItem: some View {
         Menu("menubar.help") {
-            Button("common.feedback") {
-                logInfo("Open Feedback")
-                openURL(AppConstants.issuesURL)
-            }
             Button("menubar.export_log") {
                 exportLogAction()
             }
@@ -217,7 +183,7 @@ struct MenuItemView: View {
             let exportedURL = exporter.exportDirectory(
                 directoryURL,
                 to: downloadDirectory,
-                appName: "Easydict",
+                appName: "LiteDict",
                 settings: settings
             )
             await MainActor.run {

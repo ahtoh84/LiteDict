@@ -21,8 +21,8 @@ class ActionManager {
 
     static let shared = ActionManager()
 
-    var translateService = BuiltInAIService()
-    var polishService = PolishingService()
+    var translateService: StreamService = OpenCodeGoService()
+    var polishService: StreamService = OpenCodeGoService()
 
     // MARK: - Text Field Detection and Access
 
@@ -74,7 +74,7 @@ class ActionManager {
         }
 
         // Execute the streaming service
-        await performStreamingService(request: request, elementInfo: elementInfo)
+        await performStreamingService(request: request, type: type, elementInfo: elementInfo)
     }
 
     // MARK: - Helper Methods
@@ -123,6 +123,7 @@ class ActionManager {
     /// Perform translation or polishing using a streaming service
     private func performStreamingService(
         request: TranslationRequest,
+        type: ProcessingType,
         elementInfo: FocusedElementInfo
     ) async {
         guard let service = QueryServiceFactory.shared.service(withTypeId: request.serviceType)
@@ -134,6 +135,10 @@ class ActionManager {
         guard let streamService = service as? StreamService else {
             logError("\(service.name()) does not support streaming")
             return
+        }
+
+        if type == .polish {
+            streamService.overrideChatMessageBuilder = PolishingService().chatMessageDicts
         }
 
         logInfo("Using model: \(streamService.model)")

@@ -113,7 +113,7 @@ final class QueryEditor: QueryMenuTextView {
     // MARK: Private
 
     private func updateColors() {
-        backgroundColor = queryColors.input
+        backgroundColor = .clear
         textColor = queryColors.text
     }
 

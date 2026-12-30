@@ -15,8 +15,9 @@ final class ResultCardView: NSView {
     override init(frame frameRect: NSRect) {
         super.init(frame: frameRect)
         wantsLayer = true
-        layer?.cornerRadius = 8
+        layer?.cornerRadius = 12
         layer?.masksToBounds = true
+        layer?.borderWidth = 0.5
         autoresizesSubviews = false
         for view in [header, content, toolbar] { addSubview(view) }
         toolbar.onToggleMarkdown = { [weak self] in
@@ -86,5 +87,6 @@ final class ResultCardView: NSView {
 
     private func updateBackground() {
         layer?.backgroundColor = queryColors.result.cgColor
+        layer?.borderColor = queryColors.cardBorder.cgColor
     }
 }

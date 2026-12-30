@@ -13,8 +13,6 @@ import SwiftUI
 // MARK: - AboutInfo
 
 private enum AboutInfo {
-    static let contributorsURL = AppConstants.repoURL.appending(path: "graphs/contributors")
-
     static let copyrightInfo = LocalizedStringResource(
         "NSHumanReadableCopyright",
         defaultValue: "Copyright © 2023-2026 tisfeng. All rights reserved.",
@@ -22,7 +20,9 @@ private enum AboutInfo {
     )
 
     static var appName: String {
-        Bundle.main.infoDictionary?["CFBundleName"] as? String ?? "Easydict"
+        Bundle.main.object(forInfoDictionaryKey: "CFBundleDisplayName") as? String
+            ?? Bundle.main.infoDictionary?["CFBundleName"] as? String
+            ?? "LiteDict"
     }
 
     static var version: String {
@@ -89,40 +89,7 @@ struct AboutTab: View {
                         .padding(.top, 4)
                 }
                 .frame(maxWidth: .infinity)
-                .padding(.vertical, 8)
-            }
-
-            Section {
-                AboutActionRow(
-                    titleKey: "setting.about.github_link",
-                    trailingText: AppConstants.repoName,
-                    symbol: .arrowUpRight
-                ) {
-                    NSWorkspace.shared.open(AppConstants.repoURL)
-                }
-
-                AboutActionRow(
-                    titleKey: "common.feedback",
-                    symbol: .arrowUpRight
-                ) {
-                    NSWorkspace.shared.open(AppConstants.issuesURL)
-                }
-
-                AboutActionRow(
-                    titleKey: "setting.about.contributor_link",
-                    symbol: .arrowUpRight
-                ) {
-                    NSWorkspace.shared.open(AboutInfo.contributorsURL)
-                }
-
-                AboutActionRow(
-                    titleKey: "setting.about.acknowledgements",
-                    symbol: .chevronRight
-                ) {
-                    HostWindowManager.shared.showAcknowledgementsWindow()
-                }
-            } header: {
-                Text("setting.about.community_and_support")
+                .padding(.vertical, 10)
             } footer: {
                 Text(AboutInfo.copyrightInfo)
                     .font(.subheadline)
@@ -156,37 +123,6 @@ struct AboutTab: View {
     }
 }
 
-// MARK: - AboutActionRow
-
-private struct AboutActionRow: View {
-    let titleKey: LocalizedStringKey
-    var trailingText: String?
-    let symbol: SFSymbol
-    let action: () -> ()
-
-    var body: some View {
-        Button(action: action) {
-            HStack(spacing: 8) {
-                Text(titleKey)
-
-                Spacer(minLength: 8)
-
-                if let trailingText {
-                    Text(verbatim: trailingText)
-                        .foregroundStyle(.secondary)
-                }
-
-                Image(systemSymbol: symbol)
-                    .font(.caption.weight(.semibold))
-                    .foregroundStyle(.tertiary)
-            }
-            .frame(maxWidth: .infinity)
-            .contentShape(Rectangle())
-        }
-        .buttonStyle(.plain)
-    }
-}
-
 // MARK: - AboutPanelView
 
 /// Compact horizontal About view used by the standalone About menu window (`600 × 220`).
@@ -203,42 +139,18 @@ struct AboutPanelView: View {
                 .padding(.trailing, 16)
 
             VStack(alignment: .leading) {
-                VStack(alignment: .leading) {
-                    Text(AboutInfo.appName)
-                        .font(.system(size: 35, weight: .medium))
-                        .padding(.bottom, 3)
+                Text(AboutInfo.appName)
+                    .font(.system(size: 35, weight: .medium))
+                    .padding(.bottom, 3)
 
-                    Text("setting.about.current_version \(AboutInfo.version)")
-                        .font(.system(size: 13))
-                        .foregroundStyle(.secondary)
-                        .padding(.bottom, 29)
+                Text("setting.about.current_version \(AboutInfo.version)")
+                    .font(.system(size: 13))
+                    .foregroundStyle(.secondary)
+                    .padding(.bottom, 16)
 
-                    Text(AboutInfo.copyrightInfo)
-                        .font(.system(size: 11))
-                        .foregroundStyle(.secondary)
-                        .padding(.bottom, 20)
-                }
-
-                HStack(spacing: 15) {
-                    Button {
-                        NSWorkspace.shared.open(AppConstants.repoURL)
-                    } label: {
-                        Label("setting.about.github_link", systemSymbol: .starFill)
-                    }
-
-                    Button {
-                        NSWorkspace.shared.open(AboutInfo.contributorsURL)
-                    } label: {
-                        Label("setting.about.contributor_link", systemSymbol: .person3Fill)
-                    }
-
-                    Button {
-                        HostWindowManager.shared.showAcknowledgementsWindow()
-                    } label: {
-                        Label("setting.about.acknowledgements", systemSymbol: .checkmarkSealFill)
-                    }
-                }
-                .padding(.bottom, 10)
+                Text(AboutInfo.copyrightInfo)
+                    .font(.system(size: 11))
+                    .foregroundStyle(.secondary)
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .center)

@@ -17,8 +17,6 @@ import SwiftUI
 struct GeneralTab: View {
     // MARK: Internal
 
-    var manageHTTPServices: () -> () = {}
-
     var body: some View {
         Form {
             Section {
@@ -43,6 +41,8 @@ struct GeneralTab: View {
                 }
 
                 fontSizeSlider
+
+                windowOpacitySlider
 
                 LaunchAtLogin.Toggle {
                     Text("setting.general.startup_and_update.launch_at_startup")
@@ -78,31 +78,6 @@ struct GeneralTab: View {
                 SheetChevronRow("setting.general.menu_bar") {
                     MenuBarSettingsSheet()
                 }
-
-                SheetChevronRow("setting.general.privacy", width: .compact, height: 340) {
-                    PrivacySettingsSheet()
-                }
-
-                SheetChevronRow("setting.general.integrations", width: .wide) {
-                    IntegrationsSettingsSheet(manageHTTPServices: manageHTTPServices)
-                }
-
-                SheetChevronRow {
-                    SheetChevronTextLabel(
-                        titleKey: "setting.advance.header.anki_connect",
-                        trailingKey: enableAnkiConnect ? "setting.sheet.enabled" : "setting.sheet.disabled"
-                    )
-                } content: {
-                    AnkiSettings()
-                }
-
-                SheetChevronRow(
-                    "app.check_updates",
-                    trailingText: "v\(version)",
-                    width: .compact
-                ) {
-                    UpdatesSheet(version: version)
-                }
             } header: {
                 Text("setting.general.other.header")
             }
@@ -116,11 +91,41 @@ struct GeneralTab: View {
 
     @Default(.appearanceType) private var appearanceType
     @Default(.fontSizeOptionIndex) private var fontSizeOptionIndex
+    @Default(.windowGlassOpacity) private var windowGlassOpacity
     @Default(.enableQueryRecords) private var enableQueryRecords
-    @Default(.enableAnkiConnect) private var enableAnkiConnect
 
-    private var version: String {
-        Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? ""
+    private var windowOpacitySlider: some View {
+        let reduceTransparency = NSWorkspace.shared.accessibilityDisplayShouldReduceTransparency
+        let percent = Int((windowGlassOpacity * 100).rounded())
+
+        return VStack(alignment: .leading, spacing: 6) {
+            Slider(
+                value: $windowGlassOpacity,
+                in: QueryColors.minGlassOpacity ... QueryColors.maxGlassOpacity,
+                step: 0.05
+            ) {
+                HStack(spacing: 6) {
+                    Text("setting.general.window_opacity.label")
+                    Text(verbatim: "\(percent)%")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                        .monospacedDigit()
+                }
+            } minimumValueLabel: {
+                Text("setting.general.window_opacity.clear")
+                    .font(.system(size: 10))
+            } maximumValueLabel: {
+                Text("setting.general.window_opacity.solid")
+                    .font(.system(size: 10))
+            }
+            .disabled(reduceTransparency)
+
+            if reduceTransparency {
+                Text("setting.general.window_opacity.reduced_hint")
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+            }
+        }
     }
 
     private var fontSizeSlider: some View {

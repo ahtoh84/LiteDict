@@ -60,6 +60,14 @@ public class BaseOpenAIService: StreamService {
         }
     }
 
+    var sendsAzureAPIKeyHeader: Bool {
+        true
+    }
+
+    var additionalHeaders: [String: String] {
+        [:]
+    }
+
     override func contentStreamTranslate(
         _ text: String,
         from: TranslationLanguage,
@@ -147,13 +155,20 @@ public class BaseOpenAIService: StreamService {
             throw QueryError(type: .missingSecretKey, message: "API key is empty")
         }
 
+        var headers: HTTPHeaders = [
+            .authorization(bearerToken: trimmedAPIKey),
+            .accept("application/json"),
+        ]
+        if sendsAzureAPIKeyHeader {
+            headers.update(name: "api-key", value: trimmedAPIKey)
+        }
+        for (name, value) in additionalHeaders {
+            headers.update(name: name, value: value)
+        }
+
         let data = try await fetchRemoteModelData(
             url: try remoteModelsURL(),
-            headers: [
-                .authorization(bearerToken: trimmedAPIKey),
-                HTTPHeader(name: "api-key", value: trimmedAPIKey),
-                .accept("application/json"),
-            ]
+            headers: headers
         )
 
         guard let modelList = try? JSONDecoder().decode(OpenAIModelListResponse.self, from: data) else {
@@ -174,7 +189,13 @@ public class BaseOpenAIService: StreamService {
         guard usesStreamingTransport else { return try await recognizeImage(imageURL, prompt: prompt) }
         let url = try validateChatStreamRequest()
         let transport = OpenAIStreamTransport()
-        let request = try transport.makeRequest(query: imageQuery(imageURL, prompt: prompt), url: url, apiKey: apiKey)
+        let request = try transport.makeRequest(
+            query: imageQuery(imageURL, prompt: prompt),
+            url: url,
+            apiKey: apiKey,
+            sendsAzureAPIKeyHeader: sendsAzureAPIKeyHeader,
+            additionalHeaders: additionalHeaders
+        )
         return try await transport.stream(request: request) { result in
             if let delta = result.choices.first?.delta.content { onDelta(delta) }
         }
@@ -221,6 +242,8 @@ public class BaseOpenAIService: StreamService {
             query: query,
             url: endpoint,
             apiKey: apiKey,
+            sendsAzureAPIKeyHeader: sendsAzureAPIKeyHeader,
+            additionalHeaders: additionalHeaders,
             onResult: onResult
         )
     }
@@ -443,7 +466,12 @@ public class BaseOpenAIService: StreamService {
         request.setValue("application/json", forHTTPHeaderField: "Content-Type")
         if !apiKey.isEmpty {
             request.setValue("Bearer \(apiKey)", forHTTPHeaderField: "Authorization")
-            request.setValue(apiKey, forHTTPHeaderField: "api-key")
+            if sendsAzureAPIKeyHeader {
+                request.setValue(apiKey, forHTTPHeaderField: "api-key")
+            }
+        }
+        for (name, value) in additionalHeaders {
+            request.setValue(value, forHTTPHeaderField: name)
         }
         request.httpBody = try JSONEncoder().encode(query)
         return request

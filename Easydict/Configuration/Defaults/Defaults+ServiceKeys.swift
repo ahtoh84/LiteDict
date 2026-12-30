@@ -56,4 +56,7 @@ extension Defaults.Keys {
     // Doubao
     static let doubaoAPIKey = Key<String>("EZDoubaoAPIKey", default: "")
     static let doubaoModel = Key<String>("EZDoubaoModelKey", default: DoubaoService.defaultModelIdentifier)
+
+    // OpenCode Go
+    static let openCodeGoSessionID = Key<String>("EZOpenCodeGoSessionID", default: "")
 }
